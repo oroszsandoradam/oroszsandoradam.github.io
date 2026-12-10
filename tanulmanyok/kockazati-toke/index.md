@@ -1,11 +1,9 @@
 ---
 title: Isten kockázati tőkéje
+description: "Egy befektetés története Jóbtól Krisztusig"
 ---
 
 [← Vissza a főoldalra](/)
-
-# Isten kockázati tőkéje 
-## Egy befektetés története Jóbtól Krisztusig
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2025. július 28.  
@@ -19,8 +17,20 @@ title: Isten kockázati tőkéje
 - **PDF (Zenodo):** [Letöltés vagy olvasás pdf-ben](https://doi.org/10.5281/zenodo.16541470)
 
 ## 📙 [Ugrás a kényelmes, online olvasóhoz](/olvaso/kockazati_toke_olvaso.html)
- 
- - A szövegre kattintva jelenik meg a menürendszer
+
+- A szövegre kattintva jelenik meg a menürendszer
+
+---
+
+## 🧭 Tartalomjegyzék
+
+---
+
+- [1. A befektetési célpont azonosítása](#1-a-befektetési-célpont-azonosítása)
+- [2. A tőkeinjekció és a rivális reakciója](#2-a-tőkeinjekció-és-a-rivális-reakciója)
+- [3. A „stresszteszt” – amikor a piac összeomlik](#3-a-stresszteszt--amikor-a-piac-összeomlik)
+- [4. A valódi hozam és a végső befektetés](#4-a-valódi-hozam-és-a-végső-befektetés)
+- [5. A folytatódó befektetés](#5-a-folytatódó-befektetés)
 
 ---
 

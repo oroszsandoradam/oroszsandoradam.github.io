@@ -1,14 +1,12 @@
 ---
 title: Hermeneutikai alapvetés
+description: "A felelősségteljes bibliatanulmányozás rendszerezett módszertana"
 ---
 
 [← Vissza a főoldalra](/)
 
-# Hermeneutikai alapvetés 
-## A felelősségteljes bibliatanulmányozás rendszerezett módszertana
-
 **Szerző:** Orosz Sándor Ádám  
-**Publikáció dátuma:** 2025. július 06.  
+**Publikáció dátuma:** 2025. július 6.  
 **Licenc:** Minden jog fenntartva.  
 **DOI:** [https://doi.org/10.5281/zenodo.15818855](https://doi.org/10.5281/zenodo.15818855)
 
@@ -19,8 +17,8 @@ title: Hermeneutikai alapvetés
 - **PDF (Zenodo):** [Letöltés vagy olvasás pdf-ben](https://doi.org/10.5281/zenodo.15818855)
 
 ## 📙 [Ugrás a kényelmes, online olvasóhoz](/olvaso/hermeneutika_olvaso.html)
- 
- - A szövegre kattintva jelenik meg a menürendszer
+
+- A szövegre kattintva jelenik meg a menürendszer
 
 ---
 
@@ -34,6 +32,8 @@ A Hermeneutikai alapvetés egy rendszerezett módszertant kínál a felelős bib
 </div>
 
 ## 🧭 Tartalomjegyzék
+
+---
 
 - [Bevezetés](#bevezetés)
 - [Fundamentum](#fundamentum)

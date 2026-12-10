@@ -4,8 +4,6 @@ title: A térkép, amit még nem láttál
 
 [← Vissza a főoldalra](/)
 
-# A térkép, amit még nem láttál
-
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2025. augusztus 10.  
 **Licenc:** Minden jog fenntartva.  

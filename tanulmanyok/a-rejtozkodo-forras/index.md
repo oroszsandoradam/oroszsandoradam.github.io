@@ -1,10 +1,9 @@
 ---
 title: A rejtőzködő Forrás
+description: "A Szentháromság funkcionális rendje és a kinyilatkoztatás dinamikája"
 ---
 
 [← Vissza a főoldalra](/)
-
-# A rejtőzködő Forrás
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2025. szeptember 12.  

@@ -1,10 +1,9 @@
 ---
 title: A kézírás
+description: "Az emberiség ontológiai vádirata"
 ---
 
 [← Vissza a főoldalra](/)
-
-# A kézírás
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2026. március 14.  

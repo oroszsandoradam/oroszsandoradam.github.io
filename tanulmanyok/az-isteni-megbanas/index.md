@@ -1,10 +1,9 @@
 ---
 title: Az isteni megbánás
+description: "A változhatatlan hűség megnyilvánulása"
 ---
 
 [← Vissza a főoldalra](/)
-
-# Az isteni megbánás
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2026. július 5.  

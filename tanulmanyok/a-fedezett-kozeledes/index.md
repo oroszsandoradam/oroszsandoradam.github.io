@@ -1,10 +1,9 @@
 ---
 title: A fedezett közeledés
+description: "Előtanulmány a vér szerepeinek újszövetségi teológiájához"
 ---
 
 [← Vissza a főoldalra](/)
-
-# A fedezett közeledés
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2026. június 7.  

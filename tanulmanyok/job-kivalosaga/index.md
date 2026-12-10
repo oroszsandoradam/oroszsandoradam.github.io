@@ -1,11 +1,9 @@
 ---
 title: Jób kiválósága
+description: "Egy elért csúcs anatómiája"
 ---
 
 [← Vissza a főoldalra](/)
-
-# Jób kiválósága 
-## Egy elért csúcs anatómiája
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2025. július 19.  
@@ -19,8 +17,8 @@ title: Jób kiválósága
 - **PDF (Zenodo):** [Letöltés vagy olvasás pdf-ben](https://doi.org/10.5281/zenodo.16143095)
 
 ## 📙 [Ugrás a kényelmes, online olvasóhoz](/olvaso/job_kivalosaga_olvaso.html)
- 
- - A szövegre kattintva jelenik meg a menürendszer
+
+- A szövegre kattintva jelenik meg a menürendszer
 
 ---
 
@@ -36,8 +34,6 @@ A vizsgálat kiindulópontja nem Jób szenvedése vagy a válaszkeresése, hanem
 ## 🧭 Tartalomjegyzék
 
 ---
-
-## Tartalomjegyzék
 
 - [1. Bevezetés](#1-bevezetés)
 - [2. Jób profilja a próba előtt](#2-jób-profilja-a-próba-előtt)

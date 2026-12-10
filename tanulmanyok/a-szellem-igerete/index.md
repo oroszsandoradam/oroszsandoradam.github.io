@@ -1,10 +1,9 @@
 ---
 title: A Szellem ígérete
+description: "Ábrahám áldása, a Törvény átka és a Mag halála"
 ---
 
 [← Vissza a főoldalra](/)
-
-# A Szellem ígérete
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2026. június 3.  

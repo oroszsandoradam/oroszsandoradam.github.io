@@ -1,11 +1,9 @@
 ---
 title: Tartozások
+description: "Gyűjtés a jeruzsálemi gyülekezet szegényeinek: Teológia és mai relevancia"
 ---
 
 [← Vissza a főoldalra](/)
-
-# Tartozások  
-## Gyűjtés a jeruzsálemi gyülekezet szegényeinek: Teológia és mai relevancia
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2025. június 16.  
@@ -19,8 +17,8 @@ title: Tartozások
 - **PDF (Zenodo):** [Letöltés vagy olvasás pdf-ben](https://doi.org/10.5281/zenodo.15676023)
 
 ## 📙 [Ugrás a kényelmes, online olvasóhoz](/olvaso/tartozasok_olvaso.html)
- 
- - A szövegre kattintva jelenik meg a menürendszer
+
+- A szövegre kattintva jelenik meg a menürendszer
 
 ---
 

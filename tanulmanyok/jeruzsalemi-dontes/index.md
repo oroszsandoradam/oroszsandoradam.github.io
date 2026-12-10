@@ -1,11 +1,9 @@
 ---
 title: A jeruzsálemi döntés
+description: "Az apostoli zsinat határozatának értelmezési keretei"
 ---
 
 [← Vissza a főoldalra](/)
-
-# A jeruzsálemi döntés  
-## Az apostoli zsinat határozatának értelmezési keretei
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2025. május 30.  
@@ -14,13 +12,13 @@ title: A jeruzsálemi döntés
 
 ---
 
-## 📄 Letöltés - **PDF (Zenodo):** 
+## 📄 Letöltés
 
-- [Letöltés vagy olvasás pdf-ben](https://doi.org/10.5281/zenodo.15546416)
+- **PDF (Zenodo):** [Letöltés vagy olvasás pdf-ben](https://doi.org/10.5281/zenodo.15546416)
 
 ## 📙 [Ugrás a kényelmes, online olvasóhoz](/olvaso/jeruzsalemi_dontes_olvaso.html)
- 
- - A szövegre kattintva jelenik meg a menürendszer
+
+- A szövegre kattintva jelenik meg a menürendszer
 
 ---
 
@@ -34,9 +32,9 @@ A jeruzsálemi zsinat döntése egyszerre oldott fel teológiai feszültséget �
 
 > *„A Szentléleknek és nékünk tetszett…” (ApCsel 15:28)*
 
----
-
 ## 🧭 Tartalomjegyzék
+
+---
 
 - [1. Bevezetés](#1-bevezetés)
 - [2. A hét noahita törvény](#2-a-hét-noahita-törvény)

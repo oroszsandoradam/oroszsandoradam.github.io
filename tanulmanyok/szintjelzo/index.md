@@ -1,10 +1,9 @@
 ---
 title: Szintjelző
+description: "A bűn kétszintű modelljének nyelvészeti validációja Pál apostol teológiájában"
 ---
 
 [← Vissza a főoldalra](/)
-
-# Szintjelző
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2026. március 14.  

@@ -1,10 +1,9 @@
 ---
 title: Ábrahám kebele
+description: "Az ószövetségi hívők üdv–státusza a bűn–halál rendjén belül"
 ---
 
 [← Vissza a főoldalra](/)
-
-# Ábrahám kebele
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2026. március 21.  
@@ -31,7 +30,7 @@ Hogyan lehettek valóban igazak Isten előtt az ószövetségi hívők, ha Krisz
   <img src="cover.jpg" alt="Borítókép" style="width: 400px; height: auto;" />
 </div>
 
-## Tartalomjegyzék
+## 🧭 Tartalomjegyzék
 
 ---
 
