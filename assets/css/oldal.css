@@ -299,9 +299,9 @@ h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 .bemutatkozas .tovabb a:hover { text-decoration: underline; }
 
 /* ===================== Lábléc ===================== */
-.lablec { margin-top: 96px; border-top: 1px solid var(--line); }
-.lablec-belso { padding-top: 28px; padding-bottom: 44px; font-family: var(--sans); font-size: .8125rem; line-height: 1.6; color: var(--muted); text-align: center; }
-.lablec p { margin: 0 0 6px; }
+.lablec { margin-top: 64px; border-top: 1px solid var(--line); }
+.lablec-belso { padding-top: 16px; padding-bottom: 18px; font-family: var(--sans); font-size: .8125rem; line-height: 1.6; color: var(--muted); text-align: center; }
+.lablec p { margin: 0; }
 
 /* ===================== Mobil ===================== */
 @media (max-width: 720px) {
