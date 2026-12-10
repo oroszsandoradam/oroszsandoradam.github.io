@@ -9,8 +9,9 @@ title: Hermeneutikai alapvetés
 
 **Szerző:** Orosz Sándor Ádám  
 **Publikáció dátuma:** 2025. július 06.  
-**Licenc:** Minden jog fenntartva. 
+**Licenc:** Minden jog fenntartva.  
 **DOI:** [https://doi.org/10.5281/zenodo.15818855](https://doi.org/10.5281/zenodo.15818855)
+
 ---
 
 ## 📄 Letöltés

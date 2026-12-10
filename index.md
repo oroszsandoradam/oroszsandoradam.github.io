@@ -42,7 +42,7 @@ Egyéb írások elérhetők még: [oroszsandoradam.blogspot.com](https://oroszsa
 
 ## ℹ️ Megjegyzés
 
-A tanulmányok egy része a Creative Commons BY 4.0 licenc feltételei szerint szabadon megosztható.
+A tanulmányok többsége Creative Commons licenc (CC BY 4.0, illetve CC BY-NC-SA 4.0) feltételei szerint szabadon megosztható.
 Egyes írások azonban „Minden jog fenntartva” megjelöléssel szerepelnek.
 A felhasználási feltételek minden egyes műnél külön olvashatók.
 Az oldal tartalma folyamatosan új tanulmányokkal bővül.

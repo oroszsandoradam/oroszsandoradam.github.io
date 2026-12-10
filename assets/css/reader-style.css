@@ -7,6 +7,9 @@
   --szin-panel-arnyek: rgba(0, 0, 0, 0.08);
   --szin-gomb-hatter: rgba(0, 0, 0, 0.05);
   --szin-gomb-hover: rgba(0, 0, 0, 0.1);
+  --szin-gomb-kontener-hatter: rgba(0, 0, 0, 0.05);
+  --szin-gomb-aktiv-hatter: #005f73;
+  --szin-gomb-aktiv-szoveg: #e8e3d6;
 }
 
 body.dark-theme {

@@ -5,5 +5,7 @@ paginate: false
 url: "https://oroszsandoradam.github.io"
 author: "Orosz Sándor Ádám"
 lang: hu-HU
+exclude:
+  - temp.md
 plugins:
   - jekyll-seo-tag

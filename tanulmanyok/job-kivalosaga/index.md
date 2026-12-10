@@ -11,6 +11,7 @@ title: Jób kiválósága
 **Publikáció dátuma:** 2025. július 19.  
 **Licenc:** Creative Commons CC BY 4.0  
 **DOI:** [https://doi.org/10.5281/zenodo.16143095](https://doi.org/10.5281/zenodo.16143095)
+
 ---
 
 ## 📄 Letöltés

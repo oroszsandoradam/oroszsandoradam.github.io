@@ -38,14 +38,14 @@ A jeruzsálemi zsinat döntése egyszerre oldott fel teológiai feszültséget �
 
 ## 🧭 Tartalomjegyzék
 
-- [1. Bevezetés](#1-bevezetes)
+- [1. Bevezetés](#1-bevezetés)
 - [2. A hét noahita törvény](#2-a-hét-noahita-törvény)
 - [3. A „jövevénytörvények”](#3-a-jövevénytörvények)
 - [4. A jeruzsálemi zsinat](#4-a-jeruzsálemi-zsinat)
 - [5. Értelmezési modellek](#5-értelmezési-modellek)
 - [6. Összegzés](#6-összegzés)
 - [7. A jeruzsálemi döntés hatása napjainkban](#7-a-jeruzsálemi-döntés-hatása-napjainkban)
-- [8. Irodalomjegyzék](#8-irodalomjegyzék)
+- [8. Irodalomjegyzék](#irodalomjegyzék)
 
 ---
 
