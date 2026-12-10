@@ -22,6 +22,10 @@ description: "Egy befektetés története Jóbtól Krisztusig"
 
 ---
 
+<div style="text-align: center;">
+  <img src="cover.jpg" alt="Isten kockázati tőkéje – borítókép" style="width: 400px; height: auto;" />
+</div>
+
 ## 🧭 Tartalomjegyzék
 
 ---
