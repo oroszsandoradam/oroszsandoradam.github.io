@@ -1,28 +1,88 @@
-:root {
-  --szin-hatter: #e8e3d6;
-  --szin-szoveg: #413f3b;
-  --szin-link: #005f73;
-  --szin-panel-hatter: rgba(225, 220, 210, 0.75);
-  --szin-panel-keret: rgba(0, 0, 0, 0.05);
-  --szin-panel-arnyek: rgba(0, 0, 0, 0.08);
-  --szin-gomb-hatter: rgba(0, 0, 0, 0.05);
-  --szin-gomb-hover: rgba(0, 0, 0, 0.1);
-  --szin-gomb-kontener-hatter: rgba(0, 0, 0, 0.05);
-  --szin-gomb-aktiv-hatter: #005f73;
-  --szin-gomb-aktiv-szoveg: #e8e3d6;
+/* Betűtípusok – ugyanazok, mint a weboldalon (helyben tárolva) */
+/* Inter normal – latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(../fonts/inter-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Inter normal – latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(../fonts/inter-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Newsreader italic – latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(../fonts/newsreader-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Newsreader italic – latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(../fonts/newsreader-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Newsreader normal – latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(../fonts/newsreader-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Newsreader normal – latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(../fonts/newsreader-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Világos téma – a weboldal színeivel egyezően */
+:root {
+  --szin-hatter: #F6F2EA;
+  --szin-szoveg: #25221E;
+  --szin-link: #0F5C66;
+  --szin-link-hover: #0A454C;
+  --szin-panel-hatter: rgba(255, 253, 248, 0.88);
+  --szin-panel-keret: rgba(37, 34, 30, 0.10);
+  --szin-panel-arnyek: rgba(37, 34, 30, 0.10);
+  --szin-gomb-hatter: rgba(37, 34, 30, 0.05);
+  --szin-gomb-hover: rgba(37, 34, 30, 0.08);
+  --szin-gomb-kontener-hatter: rgba(37, 34, 30, 0.04);
+  --szin-gomb-aktiv-hatter: #0F5C66;
+  --szin-gomb-aktiv-szoveg: #FFFFFF;
+}
+
+/* Sötét téma – a weboldal sötét színeivel egyezően */
 body.dark-theme {
-  --szin-hatter: #212529;
-  --szin-szoveg: #ced4da;
-  --szin-link: #49a6e9;
-  --szin-panel-hatter: rgba(33, 37, 41, 0.75);
-  --szin-panel-keret: rgba(255, 255, 255, 0.1);
-  --szin-panel-arnyek: rgba(0, 0, 0, 0.2);
-  --szin-gomb-kontener-hatter: rgba(255, 255, 255, 0.1);
-  --szin-gomb-hover: rgba(255, 255, 255, 0.15);
-  --szin-gomb-aktiv-hatter: #49a6e9;
-  --szin-gomb-aktiv-szoveg: #212529;
+  --szin-hatter: #1C1B19;
+  --szin-szoveg: #ECE6DA;
+  --szin-link: #7CC4CC;
+  --szin-link-hover: #A6DCE1;
+  --szin-panel-hatter: rgba(38, 36, 34, 0.85);
+  --szin-panel-keret: rgba(236, 230, 218, 0.10);
+  --szin-panel-arnyek: rgba(0, 0, 0, 0.35);
+  --szin-gomb-kontener-hatter: rgba(236, 230, 218, 0.06);
+  --szin-gomb-hover: rgba(236, 230, 218, 0.10);
+  --szin-gomb-aktiv-hatter: #7CC4CC;
+  --szin-gomb-aktiv-szoveg: #14191A;
 }
 
 *,
@@ -36,7 +96,7 @@ html {
 }
 
 body {
-  font-family: Georgia, "Times New Roman", Times, serif;
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
   line-height: 1.7;
   margin: 0;
   background-color: var(--szin-hatter);
@@ -51,7 +111,7 @@ body {
 main {
   margin: 0 auto;
   padding: 2em 1em;
-  font-size: 110%;
+  font-size: 120%;
   text-align: justify;
   -webkit-hyphens: auto;
   -ms-hyphens: auto;
@@ -95,7 +155,7 @@ main {
 }
 
 .reader-title {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
   font-size: 24px;
   font-weight: bold;
   white-space: nowrap;
