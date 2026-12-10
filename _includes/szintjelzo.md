@@ -266,26 +266,26 @@ A 2–3. fejezet adatelemzésének eredményei az alábbi korpuszszintű mátrix
 | **Radikális / státuszváltó**              |                                                                                                           |                                                                                                              |
 | *apothnēskō* (meghalni a bűnnek)          | **X** (Róm 6:2,10–11)                                                                                     | –                                                                                                            |
 | *eleutheroō* (felszabadítani)             | **X** (Róm 6:18,22; 8:2)                                                                                  | –                                                                                                            |
-| *katargeō* (hatálytalanítani)             | **(X)** (Róm 6:6)*                                                                                        | –                                                                                                            |
+| *katargeō* (hatálytalanítani)             | **(X)** (Róm 6:6)\*                                                                                        | –                                                                                                            |
 | *exaleiphō / airō* (törölni/eltávolítani) | **X** (Kol 2:14)                                                                                          | –                                                                                                            |
-| *aphiēmi* (tartozás-elengedés)          | **X** (Róm 4:7)****                                                                                       | –                                                                                                            |
+| *aphiēmi* (tartozás-elengedés)          | **X** (Róm 4:7)\*\*\*\*                                                                                       | –                                                                                                            |
 | *lytroō* (kiváltani)                      | **X** (Tit 2:14)                                                                                          | –                                                                                                            |
 | *synezōopoieō* (életre kelteni)           | **X** (Ef 2:5; Kol 2:13)                                                                                  | –                                                                                                            |
 | *poieō hamartian* (bűnné tenni)           | **X** (2Kor 5:21)                                                                                         | –                                                                                                            |
-| *sōzō* (megmenteni)                       | **X** (1Tim 1:15)***                                                                                      | –                                                                                                            |
+| *sōzō* (megmenteni)                       | **X** (1Tim 1:15)\*\*\*                                                                                      | –                                                                                                            |
 | **Forenzikus / könyvelési**               |                                                                                                           |                                                                                                              |
 | *charizomai* (megbocsátani/elengedni)     | –                                                                                                         | **X** (Kol 2:13; Ef 4:32)                                                                                    |
 | *aphesis* (elengedés – főnév)             | –                                                                                                         | **X** (Ef 1:7; Kol 1:14)                                                                                     |
 | *paresis* (elnézés/átengedés)             | –                                                                                                         | **X** (Róm 3:25)                                                                                             |
-| *logizomai* (nem-beszámítás)              | –                                                                                                         | **X** (Róm 4:8)**                                                                                            |
+| *logizomai* (nem-beszámítás)              | –                                                                                                         | **X** (Róm 4:8)\*\*                                                                                            |
 | *epikalyptō* (elfedés)                    | –                                                                                                         | **X** (Róm 4:7)                                                                                              |
 
 **Jegyzetek:**
 
 * \* (Róm 6:6) *katargeō*: a *hamartia* genitívusos kapcsolat (ld. Melléklet E.1).
-* ** (Róm 4:8) *logizomai*: a *hamartia* (Sg) itt forenzikus/könyvelési profilban áll, ezért Level 2 (ld. Melléklet E.5).
-* *** (1Tim 1:15) *sōzō*: a célpont a személy-kategória (*hamartōlos*), nem tételes bűnlista.
-* **** (Róm 4:7) *aphiēmi*: BDAG szerinti „tartozás-törlés” jogi aktusa az *anomia* esetében (Level 1).
+* \*\* (Róm 4:8) *logizomai*: a *hamartia* (Sg) itt forenzikus/könyvelési profilban áll, ezért Level 2 (ld. Melléklet E.5).
+* \*\*\* (1Tim 1:15) *sōzō*: a célpont a személy-kategória (*hamartōlos*), nem tételes bűnlista.
+* \*\*\*\* (Róm 4:7) *aphiēmi*: BDAG szerinti „tartozás-törlés” jogi aktusa az *anomia* esetében (Level 1).
 
 ### 4.2. Gyakorlati teológiai alkalmazás
 
@@ -362,7 +362,7 @@ Itt a tételes lemmák dominálnak (*paraptōma, hamartēma, hamartanō*), kieg�
 | *aphiēmi* (tartozás-elengedés) | **X** (4:7a – *anomia*)                       | –                                                 |
 | **2. Forenzikus / könyvelési**   |                                               |                                                   |
 | *paresis* (elnézés/átengedés)    | –                                             | **X** (3:25)                                      |
-| *logizomai* (nem-beszámítás)     | –                                             | **X** (4:8)*                                      |
+| *logizomai* (nem-beszámítás)     | –                                             | **X** (4:8)\*                                      |
 | *epikalyptō* (elfedés)           | –                                             | **X** (4:7b – *hamartiai*)                        |
 
 **Jegyzetek:**

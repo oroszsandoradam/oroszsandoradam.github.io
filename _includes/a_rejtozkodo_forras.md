@@ -370,7 +370,7 @@ Az egyház szerepe nem a misszió elindítása, hanem a **már folyamatban lév�
 
 A Szentháromság dinamikus-relációs modellje több, mint egy dogmatikai tétel. Ez a keresztény élet operációs rendszere, amely a távolságtartó Istent személyes valósággá, az érinthetetlen Abszolútumot empatikus Főpappá, a nyomasztó kötelességet pedig a részvétel felszabadító örömévé teszi. A helyes teológia egy helyreállított imához, egy élő istentisztelethez és egy erővel teljes küldetéshez vezet, amelynek révén a hívők tudatosan beléphetnek a Szentháromság történelemformáló cselekvésébe.
 
-`***`
+<p style="text-align: center;">*&nbsp;&nbsp;*&nbsp;&nbsp;*</p>
 
 # A. Melléklet: A teológiai modellek összehasonlító elemzése
 

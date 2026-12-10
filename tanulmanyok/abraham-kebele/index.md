@@ -14,7 +14,7 @@ description: "Az ószövetségi hívők üdv–státusza a bűn–halál rendjé
 
 ## 📄 Letöltés
 
-- **PDF (Zenodo):** [Letöltés vagy olvasás pdf-ben](https://doi.org/10.5281/zenodo.19154727)
+- **PDF (Zenodo):** a tanulmány átdolgozás alatt áll, az új PDF-változat hamarosan itt lesz elérhető: [https://doi.org/10.5281/zenodo.19154727](https://doi.org/10.5281/zenodo.19154727)
 
 ## 📙 [Ugrás a kényelmes, online olvasóhoz](/olvaso/abraham_kebele.html)
 

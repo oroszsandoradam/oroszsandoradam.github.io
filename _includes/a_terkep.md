@@ -361,7 +361,7 @@ Ez az első lépés a tűz melege felé. Ez az első lépés a Kőszikla felé.
 
 Most pedig menj, és játssz okosan.
 
-`***`
+<p style="text-align: center;">*&nbsp;&nbsp;*&nbsp;&nbsp;*</p>
 
 # Végjegyzetek
 

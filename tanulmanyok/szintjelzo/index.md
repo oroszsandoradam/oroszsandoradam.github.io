@@ -14,7 +14,7 @@ description: "A bűn kétszintű modelljének nyelvészeti validációja Pál ap
 
 ## 📄 Letöltés
 
-- **PDF (Zenodo):** [Letöltés vagy olvasás pdf-ben](https://doi.org/10.5281/zenodo.19025429)
+- **PDF (Zenodo):** a tanulmány átdolgozás alatt áll, az új PDF-változat hamarosan itt lesz elérhető: [https://doi.org/10.5281/zenodo.19025429](https://doi.org/10.5281/zenodo.19025429)
 
 ## 📙 [Ugrás a kényelmes, online olvasóhoz](/olvaso/szintjelzo.html)
 

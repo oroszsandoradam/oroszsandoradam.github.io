@@ -41,7 +41,7 @@ Az értelmezés a kánonon belüli összefüggések feltárásával kezdődik. A
 
 A hermeneutikai vizsgálat célja a szöveg eredeti, belső jelentésének feltárása, és a saját előfeltevések szövegbe vetítésének tudatos elkerülése. Ez az elv a hermeneutikai alázat gyakorlati megnyilvánulása. Azt a meggyőződést tükrözi, hogy a kanonikus szöveg önmagában hordozza a hiteles jelentést, amelyet az elemzőnek nem létrehoznia, hanem felfedeznie kell.
 
-`***`
+<p style="text-align: center;">*&nbsp;&nbsp;*&nbsp;&nbsp;*</p>
 
 Ez az öt alapelv alkotja azt a fundamentumot, amelyre a következő, nyolc pontból álló gyakorlati módszertan épül. A tudományos fegyelem objektivitást és ellenőrizhetőséget biztosít az értelmezési folyamatban, amelynek elsődleges funkciója a szubjektív torzítás kockázatának minimalizálása. A módszertan tehát nem a Szentlélek munkáját helyettesíti, hanem azt a célt szolgálja, hogy a szöveghűség és az értelmezői alázat ellenőrizhető kereteinek megteremtésével elősegítse azt.
 

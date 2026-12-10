@@ -14,7 +14,7 @@ description: "Az emberiség ontológiai vádirata"
 
 ## 📄 Letöltés
 
-- **PDF (Zenodo):** [Letöltés vagy olvasás pdf-ben](https://doi.org/10.5281/zenodo.19025003)
+- **PDF (Zenodo):** a tanulmány átdolgozás alatt áll, az új PDF-változat hamarosan itt lesz elérhető: [https://doi.org/10.5281/zenodo.19025003](https://doi.org/10.5281/zenodo.19025003)
 
 ## 📙 [Ugrás a kényelmes, online olvasóhoz](/olvaso/a_keziras.html)
 

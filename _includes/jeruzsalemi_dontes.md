@@ -226,7 +226,7 @@ A jeruzsálemi zsinat tehát olyan alapvető témákat érintett, amelyekkel nek
 
 [^14]: A jeruzsálemi zsinat kulcsszerepéről a kegyelem és törvény viszonyának korai keresztény teológiájában, különösen Pál gondolkodásának kontextusában, részletesen ír James D. G. Dunn, *The Theology of Paul the Apostle* (Grand Rapids, MI: Eerdmans, 1998), 186–190. o.
 
-`***`
+<p style="text-align: center;">*&nbsp;&nbsp;*&nbsp;&nbsp;*</p>
 
 # Irodalomjegyzék
 
