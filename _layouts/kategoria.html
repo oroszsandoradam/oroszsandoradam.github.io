@@ -1,0 +1,19 @@
+---
+layout: alap
+---
+{%- assign lista = site.tanulmanyok | where_exp: "d", "d.kategoriak contains page.kategoria" | sort: "date" | reverse -%}
+<nav class="morzsa" aria-label="Morzsamenü"><a href="{{ '/kategoriak/' | relative_url }}">Kategóriák</a></nav>
+<section class="oldalfej">
+  <h1>{{ page.kategoria }}</h1>
+  <p>{{ lista.size }} tanulmány ebben a kategóriában.</p>
+</section>
+
+{% include kategoriak-sav.html %}
+
+<section class="szakasz" aria-label="{{ page.kategoria }} – tanulmányok">
+  <div class="racs">
+    {%- for d in lista %}
+    {% include kartya.html doc=d %}
+    {%- endfor %}
+  </div>
+</section>

@@ -1,0 +1,28 @@
+{%- if page.doi %}
+<dl class="adatok">
+  <div><dt>Szerző</dt><dd>{{ site.author }}</dd></div>
+  <div><dt>Megjelenés</dt><dd>{% include datum.html d=page.date %}</dd></div>
+  <div><dt>Licenc</dt><dd>{{ page.licenc }}</dd></div>
+  <div><dt>DOI</dt><dd><a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a></dd></div>
+</dl>
+<div class="gombok">
+  {%- if page.olvaso %}
+  <a class="gomb fo" href="{{ page.olvaso | relative_url }}">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>
+    Olvasás online
+  </a>
+  {%- endif %}
+  {%- unless page.atdolgozas %}
+  <a class="gomb" href="https://doi.org/{{ page.doi }}">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+    PDF letöltése (Zenodo)
+  </a>
+  {%- endunless %}
+</div>
+{%- if page.atdolgozas %}
+<p class="megjegyzes">A tanulmány átdolgozás alatt áll, az új PDF-változat hamarosan elérhető lesz a fenti DOI-címen.</p>
+{%- endif %}
+{%- if page.olvaso %}
+<p class="megjegyzes">Az online olvasóban a szövegre kattintva jelenik meg a menü.</p>
+{%- endif %}
+{%- endif %}

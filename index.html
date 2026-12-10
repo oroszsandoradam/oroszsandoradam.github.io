@@ -1,0 +1,66 @@
+---
+layout: alap
+---
+{%- assign tanulmanyok = site.tanulmanyok | sort: "date" | reverse -%}
+{%- assign irasok = site.irasok | sort: "date" | reverse -%}
+{%- assign legujabb = tanulmanyok | first -%}
+
+<section class="bemutatkozas">
+  <h1>{{ site.tagline }}</h1>
+  <p>Az alapállásom egyszerű: a Biblia számomra tekintély. Nem egy hang a sok közül, hanem a kiindulópont. Az írásaim nem végleges állítások, hanem útközben formálódó gondolatok, megfigyelések és következtetések.</p>
+</section>
+
+<section class="kiemelt" aria-labelledby="legujabb-cim">
+  {%- if legujabb.borito %}
+  <img src="{{ legujabb.borito | relative_url }}" alt="{{ legujabb.title }} – borítókép">
+  {%- endif %}
+  <div class="kiemelt-szoveg">
+    <p class="felirat">Legújabb tanulmány · {% include datum.html d=legujabb.date %}</p>
+    <h2 id="legujabb-cim"><a href="{{ legujabb.url | relative_url }}">{{ legujabb.title }}</a></h2>
+    {%- if legujabb.alcim %}
+    <p class="alcim">{{ legujabb.alcim }}</p>
+    {%- endif %}
+    <p>{{ legujabb.content | strip_html | truncatewords: 45 }}</p>
+    <div class="gombok">
+      <a class="gomb fo" href="{{ legujabb.url | relative_url }}">Elolvasom</a>
+      {%- if legujabb.olvaso %}
+      <a class="gomb" href="{{ legujabb.olvaso | relative_url }}">Online olvasó</a>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+{% include kategoriak-sav.html %}
+
+<section class="szakasz" aria-labelledby="tan-cim">
+  <div class="szakasz-fej">
+    <h2 id="tan-cim">Tanulmányok</h2>
+    <a href="{{ '/tanulmanyok/' | relative_url }}">Mind a {{ tanulmanyok.size }} tanulmány →</a>
+  </div>
+  <div class="racs">
+    {%- for d in tanulmanyok offset: 1 limit: 8 %}
+    {% include kartya.html doc=d %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="szakasz szuk" aria-labelledby="iras-cim">
+  <h2 id="iras-cim">Írások</h2>
+  <p class="szakasz-leiras">Könnyedebb, nem érvelő szövegek.</p>
+  <ul class="iras-lista">
+    {%- for d in irasok %}
+    {% include iras-sor.html doc=d %}
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="sav" aria-labelledby="rss-cim">
+  <div>
+    <h2 id="rss-cim">Értesülj az új írásokról</h2>
+    <p>Iratkozz fel az oldal hírcsatornájára (RSS) bármely hírolvasóban – minden új tanulmány és írás megjelenik benne.</p>
+  </div>
+  <a class="gomb fo" href="{{ '/feed.xml' | relative_url }}">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2"/></svg>
+    Feliratkozás (RSS)
+  </a>
+</section>

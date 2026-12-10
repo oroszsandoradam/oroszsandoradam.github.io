@@ -1,0 +1,29 @@
+---
+title: Kategóriák
+description: "Orosz Sándor Ádám tanulmányai kategóriák szerint"
+---
+{%- assign kat_oldalak = site.pages | where: "layout", "kategoria" | sort: "sorrend" -%}
+<section class="oldalfej">
+  <h1>Kategóriák</h1>
+  <p>A tanulmányok szakterület szerint. Egy tanulmány több kategóriába is tartozhat.</p>
+</section>
+
+{%- for kp in kat_oldalak %}
+  {%- assign lista = site.tanulmanyok | where_exp: "d", "d.kategoriak contains kp.kategoria" | sort: "date" | reverse -%}
+  {%- if lista.size > 0 %}
+<section class="szakasz kategoria-blokk" aria-labelledby="kat-{{ forloop.index }}">
+  <div class="szakasz-fej">
+    <h2 id="kat-{{ forloop.index }}"><a href="{{ kp.url | relative_url }}">{{ kp.kategoria }}</a></h2>
+    <span class="datum">{{ lista.size }} tanulmány</span>
+  </div>
+  <ul class="iras-lista">
+    {%- for d in lista %}
+    <li class="iras-sor">
+      <a href="{{ d.url | relative_url }}">{{ d.title }}</a>
+      <span class="datum">{% include datum.html d=d.date %}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+  {%- endif %}
+{%- endfor %}

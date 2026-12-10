@@ -1,0 +1,2 @@
+{%- assign kp = site.pages | where: "kategoria", include.k | first -%}
+{%- if kp -%}<a href="{{ kp.url | relative_url }}">{{ include.k }}</a>{%- else -%}{{ include.k }}{%- endif -%}

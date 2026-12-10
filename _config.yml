@@ -1,12 +1,50 @@
-title: Bibliai tanulmányok
-description: Orosz Sándor Ádám írásai
-theme: jekyll-theme-cayman
-paginate: false
+title: Orosz Sándor Ádám
+tagline: Teológia útközben
+description: "Teológia útközben – Orosz Sándor Ádám tanulmányai és írásai"
 url: "https://oroszsandoradam.github.io"
 author: "Orosz Sándor Ádám"
 lang: hu-HU
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+collections:
+  tanulmanyok:
+    output: true
+    permalink: /tanulmanyok/:name/
+  irasok:
+    output: true
+    permalink: /irasok/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: alap
+  - scope:
+      path: ""
+      type: tanulmanyok
+    values:
+      layout: tanulmany
+      mufaj: Tanulmány
+  - scope:
+      path: ""
+      type: irasok
+    values:
+      layout: iras
+      mufaj: Írás
+  - scope:
+      path: "olvaso"
+    values:
+      layout: olvaso
+      sitemap: false
+
 exclude:
   - temp.md
+  - README.md
+
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from

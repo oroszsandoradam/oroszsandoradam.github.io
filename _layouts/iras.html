@@ -1,0 +1,36 @@
+---
+layout: alap
+---
+<article class="iras">
+  <p class="felirat">{{ page.mufaj }} · {% include datum.html d=page.date %}{% if page.olvasasi_ido %} · {{ page.olvasasi_ido }} perc olvasás{% endif %}</p>
+  <h1>{{ page.title }}</h1>
+  {%- if page.alcim %}
+  <p class="nyito-alcim">{{ page.alcim }}</p>
+  {%- endif %}
+
+  {%- if page.doi %}
+  <div class="iras-adatok">
+    {%- if page.borito %}
+    <img class="iras-kep" src="{{ page.borito | relative_url }}" alt="{{ page.title }} – borítókép">
+    {%- endif %}
+    <div>{% include adatok.html %}</div>
+  </div>
+  {%- endif %}
+
+  {%- if page.szoveg %}
+    {%- capture nyers -%}{% include {{ page.szoveg }} %}{%- endcapture -%}
+    {%- assign bevezeto = content | strip -%}
+    {%- if bevezeto != "" %}
+  <div class="bevezeto">{{ content }}</div>
+    {%- endif %}
+  <div class="szoveg">
+    {{ nyers | markdownify }}
+  </div>
+  {%- else %}
+  <div class="szoveg">
+    {{ content }}
+  </div>
+  {%- endif %}
+</article>
+
+<p class="vissza keskeny"><a href="{{ '/irasok/' | relative_url }}">← Vissza az írásokhoz</a></p>
