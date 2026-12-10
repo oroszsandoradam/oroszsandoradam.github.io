@@ -300,7 +300,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 
 /* ===================== Lábléc ===================== */
 .lablec { margin-top: 96px; border-top: 1px solid var(--line); }
-.lablec-belso { padding-top: 28px; padding-bottom: 44px; font-family: var(--sans); font-size: .875rem; line-height: 1.6; color: var(--muted); }
+.lablec-belso { padding-top: 28px; padding-bottom: 44px; font-family: var(--sans); font-size: .8125rem; line-height: 1.6; color: var(--muted); text-align: center; }
 .lablec p { margin: 0 0 6px; }
 
 /* ===================== Mobil ===================== */
