@@ -6,7 +6,7 @@ layout: alap
 {%- assign osszefoglalo = content | strip -%}
 <nav class="morzsa" aria-label="Morzsamenü">
   <a href="{{ '/tanulmanyok/' | relative_url }}">Tanulmányok</a>
-  {%- if page.kategoriak %} <span aria-hidden="true">/</span> {% include kategoria-link.html k=page.kategoriak[0] %}{% endif %}
+  {%- if page.kategoriak %}{% assign elso_kat = page.kategoriak | first %} <span aria-hidden="true">/</span> {% include kategoria-link.html k=elso_kat %}{% endif %}
 </nav>
 
 <section class="nyito">
