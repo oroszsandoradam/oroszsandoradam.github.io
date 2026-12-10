@@ -22,7 +22,7 @@ Egyéb írások elérhetők még: [oroszsandoradam.blogspot.com](https://oroszsa
   <small>2026. június 3.</small>
 
 - [Ábrahám kebele – Az ószövetségi hívők üdv–státusza a bűn–halál rendjén belül](/tanulmanyok/abraham-kebele/)  
-  <small>2026. március 21.</small>
+  <small>2026. március 22.</small>
 
 - [Szintjelző – A bűn kétszintű modelljének nyelvészeti validációja Pál apostol teológiájában](/tanulmanyok/szintjelzo/)  
   <small>2026. március 14.</small>
@@ -31,7 +31,7 @@ Egyéb írások elérhetők még: [oroszsandoradam.blogspot.com](https://oroszsa
   <small>2026. március 14.</small>
 
 - [A rejtőzködő Forrás – A Szentháromság funkcionális rendje és a kinyilatkoztatás dinamikája](/tanulmanyok/a-rejtozkodo-forras/)  
-  <small>2025. szeptember 12.</small>
+  <small>2025. szeptember 13.</small>
 
 - [A térkép, amit még nem láttál](/tanulmanyok/a-terkep/)  
   <small>2025. augusztus 10.</small>
@@ -49,7 +49,7 @@ Egyéb írások elérhetők még: [oroszsandoradam.blogspot.com](https://oroszsa
   <small>2025. június 16.</small>
 
 - [A jeruzsálemi döntés – Az apostoli zsinat határozatának értelmezési keretei](/tanulmanyok/jeruzsalemi-dontes/)  
-  <small>2025. május 30.</small>
+  <small>2025. május 29.</small>
 
 ---
 

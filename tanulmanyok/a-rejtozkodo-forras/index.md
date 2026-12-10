@@ -6,7 +6,7 @@ description: "A Szentháromság funkcionális rendje és a kinyilatkoztatás din
 [← Vissza a főoldalra](/)
 
 **Szerző:** Orosz Sándor Ádám  
-**Publikáció dátuma:** 2025. szeptember 12.  
+**Publikáció dátuma:** 2025. szeptember 13.  
 **Licenc:** CC BY-NC-SA 4.0  
 **DOI:** [https://doi.org/10.5281/zenodo.17112542](https://doi.org/10.5281/zenodo.17112542)
 

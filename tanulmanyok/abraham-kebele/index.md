@@ -6,7 +6,7 @@ description: "Az ószövetségi hívők üdv–státusza a bűn–halál rendjé
 [← Vissza a főoldalra](/)
 
 **Szerző:** Orosz Sándor Ádám  
-**Publikáció dátuma:** 2026. március 21.  
+**Publikáció dátuma:** 2026. március 22.  
 **Licenc:** CC BY-NC-SA 4.0  
 **DOI:** [https://doi.org/10.5281/zenodo.19154727](https://doi.org/10.5281/zenodo.19154727)
 
