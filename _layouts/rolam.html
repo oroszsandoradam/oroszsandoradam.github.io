@@ -1,0 +1,18 @@
+---
+layout: alap
+---
+<article class="rolam">
+  <div class="rolam-fej">
+    {%- if page.foto %}
+    <img class="rolam-foto" src="{{ page.foto | relative_url }}" alt="{{ site.author }}" width="240" height="240">
+    {%- endif %}
+    <div>
+      <p class="felirat">{{ page.title }}</p>
+      <h1>{{ page.cim | default: page.title }}</h1>
+      <p class="rolam-nev">{{ site.author }}</p>
+    </div>
+  </div>
+  <div class="szoveg">
+    {{ content }}
+  </div>
+</article>

@@ -287,6 +287,17 @@ h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 .bevezeto { font-size: 1.3125rem; line-height: 1.6; color: var(--muted); font-style: italic; }
 .bevezeto p { margin: 0 0 .8em; }
 
+/* ===================== Rólam ===================== */
+.rolam { max-width: 720px; margin: 0 auto; padding-top: 64px; }
+.rolam-fej { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 36px; margin-bottom: 36px; }
+.rolam-foto { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+.rolam-fej h1 { margin: 8px 0 6px; font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.05; letter-spacing: -0.02em; }
+.rolam-nev { margin: 0; font-family: var(--sans); font-size: .9375rem; color: var(--muted); }
+.rolam .szoveg { max-width: none; }
+.bemutatkozas .tovabb { margin-top: 18px; font-family: var(--sans); font-size: .9375rem; font-weight: 500; }
+.bemutatkozas .tovabb a { color: var(--accent); text-decoration: none; }
+.bemutatkozas .tovabb a:hover { text-decoration: underline; }
+
 /* ===================== Lábléc ===================== */
 .lablec { margin-top: 96px; border-top: 1px solid var(--line); }
 .lablec-belso { padding-top: 28px; padding-bottom: 44px; font-family: var(--sans); font-size: .875rem; line-height: 1.6; color: var(--muted); }
@@ -295,8 +306,9 @@ h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 /* ===================== Mobil ===================== */
 @media (max-width: 720px) {
   body { font-size: 1.0625rem; }
-  .fomenu a { padding: 10px 10px; }
-  .temavalto { margin-left: 4px; }
+  .fomenu { width: 100%; justify-content: space-between; gap: 0; font-size: .875rem; }
+  .fomenu a { padding: 10px 4px; }
+  .temavalto { margin-left: 0; }
   .bemutatkozas { padding: 48px 0 40px; }
   .bemutatkozas p { font-size: 1.1875rem; }
   .tartalom-doboz { position: static; max-height: none; max-width: none; }
