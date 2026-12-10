@@ -3,15 +3,15 @@ title: Írások
 description: "Orosz Sándor Ádám könnyedebb, nem érvelő írásai"
 ---
 {%- assign irasok = site.irasok | sort: "date" | reverse -%}
-<section class="oldalfej keskeny">
+<section class="oldalfej">
   <h1>Írások</h1>
   <p>Könnyedebb, nem érvelő szövegek.</p>
 </section>
 
-<section class="szakasz keskeny" aria-label="Az összes írás">
-  <ul class="iras-lista">
+<section class="szakasz" aria-label="Az összes írás">
+  <div class="racs">
     {%- for d in irasok %}
-    {% include iras-sor.html doc=d %}
+    {% include kartya.html doc=d %}
     {%- endfor %}
-  </ul>
+  </div>
 </section>

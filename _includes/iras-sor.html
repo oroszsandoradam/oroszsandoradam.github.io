@@ -1,5 +1,0 @@
-{%- assign d = include.doc -%}
-<li class="iras-sor">
-  <a href="{{ d.url | relative_url }}">{{ d.title }}</a>
-  <span class="datum">{% include datum.html d=d.date %}{% if d.olvasasi_ido %} · {{ d.olvasasi_ido }} perc{% endif %}</span>
-</li>

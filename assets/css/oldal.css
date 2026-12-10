@@ -183,7 +183,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 .szakasz-fej { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
 .szakasz-fej a { font-family: var(--sans); font-size: .9375rem; font-weight: 500; color: var(--accent); text-decoration: none; }
 .szakasz-fej h2 a { font-family: inherit; font-size: inherit; font-weight: inherit; color: inherit; }
-.szakasz-leiras { margin: -12px 0 16px; color: var(--muted); }
+.szakasz-leiras { margin: -12px 0 24px; color: var(--muted); }
 
 .cimkek { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--sans); font-size: .9375rem; }
 .cimke {
@@ -199,6 +199,8 @@ h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 .kartya-kep img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
 .kartya-kep.fekvo img { object-fit: contain; }
 .kartya:hover .kartya-kep img { transform: scale(1.02); }
+.kartya-kep.ures { display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; text-decoration: none; }
+.kartya-kep.ures span { font-size: 1.5rem; line-height: 1.2; color: var(--muted); }
 .kartya h3 { margin: 0; font-size: 1.375rem; line-height: 1.2; }
 .kartya h3 a { text-decoration: none; }
 .kartya h3 a:hover { text-decoration: underline; }
