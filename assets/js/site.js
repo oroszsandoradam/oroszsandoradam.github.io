@@ -19,3 +19,26 @@
 
   frissit();
 })();
+
+// Másolás gomb (pl. a hírcsatorna címéhez): data-masol="<elem azonosítója>"
+(function () {
+  document.querySelectorAll("[data-masol]").forEach(function (gomb) {
+    gomb.addEventListener("click", function () {
+      var elem = document.getElementById(gomb.getAttribute("data-masol"));
+      if (!elem) return;
+      var szoveg = elem.textContent.trim();
+      var kesz = function () {
+        var eredeti = gomb.textContent;
+        gomb.textContent = "Másolva ✓";
+        setTimeout(function () { gomb.textContent = eredeti; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(szoveg).then(kesz, function () {});
+      } else {
+        var r = document.createRange(); r.selectNodeContents(elem);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand("copy"); kesz(); } catch (e) {}
+      }
+    });
+  });
+})();

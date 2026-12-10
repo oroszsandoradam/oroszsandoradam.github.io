@@ -1,0 +1,25 @@
+---
+title: Feliratkozás
+description: "Értesülj Orosz Sándor Ádám új tanulmányairól és írásairól hírcsatornán (RSS) keresztül."
+---
+{%- assign cim = '/feed.xml' | absolute_url -%}
+<section class="oldalfej keskeny">
+  <h1>Feliratkozás</h1>
+  <p>Az új tanulmányokról és írásokról hírcsatornán (RSS) keresztül értesülhetsz. Ehhez egy hírolvasó kell – telefonos alkalmazás, böngészőbővítmény vagy webes szolgáltatás –, amely a feliratkozás után magától jelzi az új megjelenéseket. Regisztráció és e-mail-cím itt nem kell.</p>
+</section>
+
+<section class="szakasz keskeny feliratkozas">
+  <h2>A hírcsatorna címe</h2>
+  <p>Másold be ezt a címet a hírolvasódba:</p>
+  <div class="cim-doboz">
+    <code id="feed-cim">{{ cim }}</code>
+    <button class="gomb" type="button" data-masol="feed-cim">Másolás</button>
+  </div>
+
+  <h2>Vagy nyisd meg közvetlenül</h2>
+  <div class="gombok">
+    <a class="gomb" href="https://feedly.com/i/subscription/feed/{{ cim }}">Feedly</a>
+    <a class="gomb" href="https://www.inoreader.com/?add_feed={{ cim | cgi_escape }}">Inoreader</a>
+  </div>
+  <p class="megjegyzes">A <a href="{{ '/feed.xml' | relative_url }}">hírcsatorna-fájl</a> a hírolvasóknak szól, böngészőben nyers kódként jelenik meg.</p>
+</section>
