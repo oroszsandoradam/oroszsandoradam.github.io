@@ -27,7 +27,7 @@ description: "A bűn kétszintű modelljének nyelvészeti validációja Pál ap
 Csak a Kol 2,13–14 sajátossága a páli bűn-nyelv kettőssége, vagy egy mélyebb mintázat nyoma? A tanulmány a szerző korábbi exegetikai munkájának nyelvészeti validációját végzi el, és azt vizsgálja, hogy Pál következetesen eltérő nyelvet használ-e a jogrendi vádirat és a tételes vétkek kezelésére. A páli korpusz lemma-alapú kollokációs elemzése alapján kirajzolódik egy funkcionális megkülönböztetés az ontológiai-jogrendi és a forenzikus-tételes bűn-nyelv között. Az eredmények nemcsak a Kol 2,13–14 értelmezéséhez adnak új támpontot, hanem a páli teológia és lelkigondozói alkalmazás összefüggéseihez is.
 
 <div style="text-align: center;">
-  <img src="cover.jpg" alt="Borítókép" style="width: 400px; height: auto;" />
+  <img src="cover.jpg" alt="Szintjelző – borítókép" style="width: 400px; height: auto;" />
 </div>
 
 ## 🧭 Tartalomjegyzék

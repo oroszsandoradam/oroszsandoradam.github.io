@@ -29,7 +29,7 @@ A tanulmány a Gal 3,13–14 alapján azt vizsgálja, hogyan kapcsolódik össze
 A vizsgálat fő tézise szerint Krisztus egyetlen kereszthalála két megkülönböztethető, de elválaszthatatlan jogi-szövetségi mozzanatban szolgálja ugyanazt a célt. Mint Ábrahám Magvának halála, lezárja azt a Törvény alatti jogviszonyt, amelybe Krisztus test szerint belépett, és feltámadásában a Törvény hatályán kívüli, krisztusi rendben hordozza tovább Ábrahám áldását. Mint átokhalál, a Törvény alatt állók mózesi átokszankcióját rendezi: Krisztus saját szövetségszegés nélkül, képviseleti-szövetségi alapon lép az átok helyére.
 
 <div style="text-align: center;">
-  <img src="cover.jpg" alt="Borítókép" style="width: 400px; height: auto;" />
+  <img src="cover.jpg" alt="A Szellem ígérete – borítókép" style="width: 400px; height: auto;" />
 </div>
 
 ## 🧭 Tartalomjegyzék

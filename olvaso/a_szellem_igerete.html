@@ -1,4 +1,5 @@
 ---
+sitemap: false
 ---
 
 <!doctype html>
@@ -7,6 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>A Szellem ígérete - Online Olvasó</title>
+    <link rel="canonical" href="{{ site.url }}/tanulmanyok/a-szellem-igerete/" />
     <link
       rel="stylesheet"
       href="{{ '/assets/css/reader-style.css' | relative_url }}"
@@ -15,9 +17,9 @@
   <body>
     <header class="reader-header">
       <div class="header-inner">
-        <a href="/" class="reader-button" title="Vissza">⬅️</a>
+        <a href="/tanulmanyok/a-szellem-igerete/" class="reader-button" title="Vissza a tanulmány oldalára" aria-label="Vissza a tanulmány oldalára">⬅️</a>
         <div class="reader-title">A Szellem ígérete</div>
-        <button id="toggle-toc" class="reader-button">☰</button>
+        <button id="toggle-toc" class="reader-button" title="Tartalomjegyzék" aria-label="Tartalomjegyzék" aria-expanded="false" aria-controls="toc">☰</button>
       </div>
     </header>
 
@@ -28,6 +30,7 @@
           id="theme-light-btn"
           class="reader-button theme-button"
           title="Világos téma"
+          aria-label="Világos téma"
         >
           ☀️
         </button>
@@ -35,13 +38,14 @@
           id="theme-dark-btn"
           class="reader-button theme-button"
           title="Sötét téma"
+          aria-label="Sötét téma"
         >
           🌙
         </button>
       </div>
       <div class="font-controls">
-        <button id="decrease-font" class="reader-button">-</button>
-        <button id="increase-font" class="reader-button">+</button>
+        <button id="decrease-font" class="reader-button" title="Kisebb betű" aria-label="Kisebb betű">-</button>
+        <button id="increase-font" class="reader-button" title="Nagyobb betű" aria-label="Nagyobb betű">+</button>
       </div>
     </footer>
     <nav id="toc"></nav>

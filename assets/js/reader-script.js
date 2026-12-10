@@ -16,6 +16,24 @@ document.addEventListener("DOMContentLoaded", function () {
   const themeDarkBtn = document.getElementById("theme-dark-btn");
   let currentScale = 1.0;
 
+  // --- SEGÉDFÜGGVÉNYEK A PANELEKHEZ ---
+  function setTocOpen(open) {
+    if (!tocContainer) return;
+    tocContainer.classList.toggle("open", open);
+    if (toggleTocButton) {
+      toggleTocButton.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function showUi() {
+    if (readerHeader) readerHeader.classList.add("is-visible");
+    if (readerFooter) readerFooter.classList.add("is-visible");
+  }
+  function hideUi() {
+    if (readerHeader) readerHeader.classList.remove("is-visible");
+    if (readerFooter) readerFooter.classList.remove("is-visible");
+    setTocOpen(false);
+  }
+
   // --- TARTALOMJEGYZÉK GENERÁLÁSA ---
   if (content && tocContainer) {
     const headers = content.querySelectorAll("h1");
@@ -52,35 +70,39 @@ document.addEventListener("DOMContentLoaded", function () {
   // --- BECSÚSZÓ MENÜ (TOC) VEZÉRLÉSE ---
   if (toggleTocButton) {
     toggleTocButton.addEventListener("click", function () {
-      tocContainer.classList.toggle("open");
+      setTocOpen(!tocContainer.classList.contains("open"));
     });
   }
   if (tocContainer) {
     tocContainer.addEventListener("click", function (e) {
-      // === MÓDOSÍTOTT RÉSZ KEZDETE ===
-      // Ha a tartalomjegyzéken belül egy linkre ('A' tag) kattint a felhasználó
+      // Ha a tartalomjegyzéken belül egy linkre ('A' tag) kattint a felhasználó,
+      // bezárjuk az összes UI elemet
       if (e.target.tagName === "A") {
-        // Bezárjuk az összes UI elemet
-        tocContainer.classList.remove("open");
-        readerHeader.classList.remove("is-visible");
-        readerFooter.classList.remove("is-visible");
+        hideUi();
       }
-      // === MÓDOSÍTOTT RÉSZ VÉGE ===
     });
   }
 
-  // --- BETŰMÉRET ÁLLÍTÁSA ---
+  // --- BETŰMÉRET ÁLLÍTÁSA ÉS MENTÉSE ---
+  function applyScale(scale) {
+    currentScale = Math.round(scale * 100) / 100;
+    rootElement.style.fontSize = Math.round(currentScale * 100) + "%";
+  }
+  const savedScale = parseFloat(localStorage.getItem("readerFontScale"));
+  if (savedScale >= 0.7 && savedScale <= 1.8) {
+    applyScale(savedScale);
+  }
   if (increaseFontBtn && decreaseFontBtn) {
     increaseFontBtn.addEventListener("click", function () {
       if (currentScale < 1.8) {
-        currentScale += 0.05;
-        rootElement.style.fontSize = currentScale * 100 + "%";
+        applyScale(currentScale + 0.05);
+        localStorage.setItem("readerFontScale", currentScale);
       }
     });
     decreaseFontBtn.addEventListener("click", function () {
       if (currentScale > 0.7) {
-        currentScale -= 0.05;
-        rootElement.style.fontSize = currentScale * 100 + "%";
+        applyScale(currentScale - 0.05);
+        localStorage.setItem("readerFontScale", currentScale);
       }
     });
   }
@@ -137,14 +159,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Ha bármi látható volt, bezárunk mindent
       if (isUiVisible) {
-        readerHeader.classList.remove("is-visible");
-        readerFooter.classList.remove("is-visible");
-        tocContainer.classList.remove("open");
+        hideUi();
       }
       // Ha minden zárva volt, megnyitjuk a paneleket
       else {
-        readerHeader.classList.add("is-visible");
-        readerFooter.classList.add("is-visible");
+        showUi();
+      }
+    });
+
+    // --- BILLENTYŰZETES KEZELÉS ---
+    // Ha Tab-bal egy gombra/linkre lép a felhasználó, a panelek megjelennek
+    readerHeader.addEventListener("focusin", showUi);
+    readerFooter.addEventListener("focusin", showUi);
+    tocContainer.addEventListener("focusin", function () {
+      showUi();
+      setTocOpen(true);
+    });
+    tocContainer.addEventListener("focusout", function (event) {
+      if (!tocContainer.contains(event.relatedTarget)) {
+        setTocOpen(false);
+      }
+    });
+    // Esc: minden panel bezárása
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        hideUi();
       }
     });
 

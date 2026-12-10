@@ -31,7 +31,7 @@ A tanulmány az isteni „megbánás” bibliai nyelvét vizsgálja, különös 
 A kutatás Jeremiás 18, 1Mózes 6, 1Sámuel 15, valamint közbenjárói és prófétai szövegek alapján mutatja be, hogy ezek a kijelentések nem Isten tudásának változásáról szólnak, hanem arról, miként válaszol Isten valóságosan az ember szövetségi magatartására. Így az isteni „megbánás” egyszerre fejezi ki Isten eleven viszonyulását, hűségét és változatlan akaratát.
 
 <div style="text-align: center;">
-  <img src="cover.jpg" alt="Borítókép" style="width: 400px; height: auto;" />
+  <img src="cover.jpg" alt="Az isteni megbánás – borítókép" style="width: 400px; height: auto;" />
 </div>
 
 ## 🧭 Tartalomjegyzék

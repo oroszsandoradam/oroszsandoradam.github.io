@@ -33,7 +33,7 @@ A második tézis az emberi oldalra vonatkozik. A kultikus rendben való részv�
 A két tézis együtt rajzolja ki a fedezett közeledés tórai szerkezetét: a vér helye az oltár, a hit helye az ember, a bocsánat forrása pedig Isten.
 
 <div style="text-align: center;">
-  <img src="cover.jpg" alt="Borítókép" style="width: 400px; height: auto;" />
+  <img src="cover.jpg" alt="A fedezett közeledés – borítókép" style="width: 400px; height: auto;" />
 </div>
 
 ## 🧭 Tartalomjegyzék

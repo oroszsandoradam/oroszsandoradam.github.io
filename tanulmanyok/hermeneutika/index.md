@@ -28,7 +28,7 @@ A Hermeneutikai alapvetés egy rendszerezett módszertant kínál a felelős bib
 
 
 <div style="text-align: center;">
-  <img src="cover.jpg" alt="Borítókép" style="width: 400px; height: auto;" />
+  <img src="cover.jpg" alt="Hermeneutikai alapvetés – borítókép" style="width: 400px; height: auto;" />
 </div>
 
 ## 🧭 Tartalomjegyzék

@@ -28,7 +28,7 @@ description: "Egy elért csúcs anatómiája"
 A vizsgálat kiindulópontja nem Jób szenvedése vagy a válaszkeresése, hanem az a kivételes állapot, amelyben a próba előtt volt. A tanulmány arra keresi a választ, mitől lehetett Jób ennyire kiemelkedő, és honnan szerezhette azt az ismeretet, amely ilyen életvitelhez vezetett. A tanulmány nemcsak Jób hitének belső tartalmát és istenképét vizsgálja, hanem azt is részletesen feltárja, hogyan formálódott ez a hit praxissá egy olyan korban, ahol mindez nem volt előírva vagy szabályozva.
 
 <div style="text-align: center;">
-  <img src="cover.jpg" alt="Borítókép" style="width: 400px; height: auto;" />
+  <img src="cover.jpg" alt="Jób kiválósága – borítókép" style="width: 400px; height: auto;" />
 </div>
 
 ## 🧭 Tartalomjegyzék

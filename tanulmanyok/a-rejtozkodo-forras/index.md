@@ -29,7 +29,7 @@ Mi van, ha Isten nem egy mozdulatlan, filozófiai abszolútum, hanem egy dinamik
 „A rejtőzködő Forrás” című tanulmány a Biblia elbeszélését követve egy élő, relációs Szentháromság-képet vázol fel. Ebben a modellben az Atya a mindent elindító, transzcendens Forrás, aki rejtve marad, de minden cselekvés tőle indul ki. A Fiú és a Szentlélek azok a vele egylényegű, isteni személyek, akik a történelemben, a mi időnkben teszik láthatóvá és megtapasztalhatóvá ezt a rejtőzködő szeretetet. A végeredmény egy olyan Isten-kép, amely a távolságtartó dogmák helyett egy aktív, velünk kapcsolatban álló, a történelem drámájában velünk együtt cselekvő Istent tár fel.
 
 <div style="text-align: center;">
-  <img src="cover.jpg" alt="Borítókép" style="width: 400px; height: auto;" />
+  <img src="cover.jpg" alt="A rejtőzködő Forrás – borítókép" style="width: 400px; height: auto;" />
 </div>
 
 ## 🧭 Tartalomjegyzék

@@ -26,7 +26,7 @@ title: A térkép, amit még nem láttál
 A Térkép, amit még nem láttál a Prédikátor könyvének időtlen bölcsességét ülteti át a modern kor kihívásaira. Öt tipikus életcsapdát – karrierhajszát, élmény-másnaposságot, információs túlterhelést, kiégett igazságérzetet és törékeny identitást – tár fel, és bibliai alapú, gyakorlati stratégiákat kínál a valódi öröm és stabil önazonosság megtalálásához.
 
 <div style="text-align: center;">
-  <img src="cover.jpg" alt="Borítókép" style="width: 400px; height: auto;" />
+  <img src="cover.jpg" alt="A térkép, amit még nem láttál – borítókép" style="width: 400px; height: auto;" />
 </div>
 
 ## 🧭 Tartalomjegyzék

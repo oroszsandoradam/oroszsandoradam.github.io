@@ -9,3 +9,4 @@ exclude:
   - temp.md
 plugins:
   - jekyll-seo-tag
+  - jekyll-sitemap
