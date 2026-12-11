@@ -111,7 +111,7 @@ body {
 main {
   margin: 0 auto;
   padding: 2em 1em;
-  font-size: 130%;
+  font-size: 120%;
   /* Telefonon balra zárt (a keskeny sorban a sorkizárás nagy hézagokat hagy), nagyobb képernyőn sorkizárt */
   text-align: left;
   -webkit-hyphens: auto;
@@ -453,6 +453,7 @@ a:focus {
 
 @media (min-width: 768px) {
   main {
+    font-size: 138%; /* 120% × 1,15 – mint a weboldalon */
     text-align: justify;
     max-width: 70ch;
     padding: 3em 2.5em;
