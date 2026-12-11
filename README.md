@@ -9,7 +9,7 @@ Az oldalt a GitHub Pages építi (Jekyll), saját sablonokkal.
 | Hely | Mi van benne |
 |---|---|
 | `_tanulmanyok/<nev>.md` | Egy tanulmány adatai (fejléc) és összefoglalója. Címe: `/tanulmanyok/<nev>/` |
-| `_irasok/<nev>.md` | Egy írás (könnyedebb, nem érvelő szöveg). Címe: `/irasok/<nev>/` |
+| `_irasok/<nev>.md` | Egy írás (a tanulmánynál kötetlenebb formájú szöveg). Címe: `/irasok/<nev>/` |
 | `_includes/<szoveg>.md` | A tanulmány / írás teljes szövege lábjegyzetekkel |
 | `tanulmanyok/<nev>/cover.jpg`, `irasok/<nev>/cover.jpg` | Borítókép (800 px széles JPG) |
 | `olvaso/<fajl>.html` | Az online olvasó oldala (csak egy háromsoros hivatkozás) |

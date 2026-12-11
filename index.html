@@ -50,7 +50,6 @@ layout: alap
     <h2 id="iras-cim">Írások</h2>
     <a href="{{ '/irasok/' | relative_url }}">Az összes írás →</a>
   </div>
-  <p class="szakasz-leiras">Könnyedebb, nem érvelő szövegek.</p>
   <div class="racs">
     {%- for d in irasok limit: 4 %}
     {% include kartya.html doc=d %}

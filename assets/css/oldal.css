@@ -183,7 +183,6 @@ h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 .szakasz-fej { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
 .szakasz-fej a { font-family: var(--sans); font-size: .9375rem; font-weight: 500; color: var(--accent); text-decoration: none; }
 .szakasz-fej h2 a { font-family: inherit; font-size: inherit; font-weight: inherit; color: inherit; }
-.szakasz-leiras { margin: -12px 0 24px; color: var(--muted); }
 
 .cimkek { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--sans); font-size: .9375rem; }
 .cimke {
