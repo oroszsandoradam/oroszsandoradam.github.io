@@ -83,8 +83,8 @@
 /* ===================== Alapok ===================== */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-/* Asztali gépen és tableten minden betű egyszerre, arányosan nagyobb; telefonon az eredeti méretek */
-@media (min-width: 721px) { html { font-size: 115%; } }
+/* Telefonon minden betű egyszerre, arányosan nagyobb (a lábléc kivételével); asztali gépen az eredeti méretek */
+@media (max-width: 720px) { html { font-size: 115%; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -308,7 +308,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 /* ===================== Lábléc ===================== */
 .lablec { margin-top: 64px; border-top: 1px solid var(--line); }
 .lablec-belso { padding-top: 16px; padding-bottom: 18px; font-family: var(--sans); font-size: .8125rem; line-height: 1.6; color: var(--muted); text-align: center; }
-@media (min-width: 721px) { .lablec-belso { font-size: 13px; } } /* asztali gépen sem nő a lábléc */
+@media (max-width: 720px) { .lablec-belso { font-size: 13px; } } /* telefonon sem nő a lábléc */
 .lablec p { margin: 0; }
 
 /* ===================== Mobil ===================== */
@@ -321,7 +321,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
   .tartalom-doboz summary { padding: 12px 0; }
   .tartalom-doboz li a { padding: 11px 0; }
   body { font-size: 1.0625rem; }
-  .fomenu { width: 100%; justify-content: space-between; gap: 0; font-size: .875rem; }
+  .fomenu { width: 100%; justify-content: space-between; gap: 0; font-size: 14px; } /* a menü nem nő, hogy egy sorban maradjon */
   .fomenu a { padding: 11px 4px; }
   .temavalto { margin-left: 0; }
   .bemutatkozas { padding: 48px 0 40px; }
