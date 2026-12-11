@@ -111,7 +111,7 @@ body {
 main {
   margin: 0 auto;
   padding: 2em 1em;
-  font-size: 120%;
+  font-size: 130%;
   /* Telefonon balra zárt (a keskeny sorban a sorkizárás nagy hézagokat hagy), nagyobb képernyőn sorkizárt */
   text-align: left;
   -webkit-hyphens: auto;
