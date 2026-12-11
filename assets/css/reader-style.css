@@ -112,7 +112,8 @@ main {
   margin: 0 auto;
   padding: 2em 1em;
   font-size: 120%;
-  text-align: justify;
+  /* Telefonon balra zárt (a keskeny sorban a sorkizárás nagy hézagokat hagy), nagyobb képernyőn sorkizárt */
+  text-align: left;
   -webkit-hyphens: auto;
   -ms-hyphens: auto;
   hyphens: auto;
@@ -386,9 +387,17 @@ a:focus {
 /* ========================================================================== */
 /* 6. TÁBLÁZATOK                                                              */
 /* ========================================================================== */
+/* A széles táblázat a saját helyén görgethető vízszintesen, így nem szélesíti ki
+   az oldalt (különben a telefon kicsinyít, és a fejléc gombjai szétcsúsznak). */
 #content table {
-  width: 100%;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-collapse: collapse;
+  text-align: left;
+  -webkit-hyphens: manual;
+  hyphens: manual;
 }
 
 #content th,
@@ -416,6 +425,7 @@ a:focus {
 
 @media (min-width: 768px) {
   main {
+    text-align: justify;
     max-width: 70ch;
     padding: 3em 2.5em;
   }
