@@ -9,7 +9,6 @@ doi: 10.5281/zenodo.21204477
 szoveg: az_isteni_megbanas.md
 olvaso: /olvaso/az_isteni_megbanas.html
 borito: /tanulmanyok/az-isteni-megbanas/cover.jpg
-borito_fekvo: true
 ---
 Vajon mit jelent, amikor a Biblia azt mondja, hogy Isten „megbánta” valamely döntését?
 
