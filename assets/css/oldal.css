@@ -347,6 +347,12 @@ h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
   .racs.lista { grid-template-columns: 1fr; gap: 24px; }
   .racs.lista .kartya { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; }
   .racs.lista .kartya-kep { width: 84px; }
+  /* Főoldal telefonon: lista nézet (asztalon marad a borítós rács) */
+  .racs.racs-fo { grid-template-columns: 1fr; gap: 24px; }
+  .racs.racs-fo .kartya { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; row-gap: 6px; align-content: start; align-items: start; }
+  .racs.racs-fo .kartya-kep { grid-column: 1; grid-row: 1 / span 5; width: 84px; border-radius: 6px; }
+  .racs.racs-fo .kartya > :not(.kartya-kep) { grid-column: 2; }
+  .racs.racs-fo .kartya h3 a::after { border-radius: 6px; }
   .kartya h3 { font-size: 1.1875rem; }
   .nyito-kep { flex-basis: 220px; max-height: 360px; }
   .iras-kep { flex-basis: 120px; width: 120px; }

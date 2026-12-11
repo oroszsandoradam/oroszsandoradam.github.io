@@ -38,7 +38,7 @@ layout: alap
     <h2 id="tan-cim">Tanulmányok</h2>
     <a href="{{ '/tanulmanyok/' | relative_url }}">Mind a {{ tanulmanyok.size }} tanulmány →</a>
   </div>
-  <div class="racs">
+  <div class="racs racs-fo">
     {%- for d in tanulmanyok offset: 1 limit: 8 %}
     {% include kartya.html doc=d %}
     {%- endfor %}
@@ -50,7 +50,7 @@ layout: alap
     <h2 id="iras-cim">Írások</h2>
     <a href="{{ '/irasok/' | relative_url }}">Az összes írás →</a>
   </div>
-  <div class="racs">
+  <div class="racs racs-fo">
     {%- for d in irasok limit: 4 %}
     {% include kartya.html doc=d %}
     {%- endfor %}
