@@ -298,11 +298,16 @@ sup a {
   font-size: 0.8em;
   position: relative;
   top: -0.3em;
+  padding: 10px 6px;
+  margin: 0 -4px;
 }
 
 .reversefootnote {
   text-decoration: none;
   color: var(--szin-link);
+  display: inline-block;
+  padding: 8px 10px;
+  margin: -8px -6px;
 }
 
 nav#toc a {
@@ -373,6 +378,29 @@ a:focus {
   color: var(--szin-szoveg);
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.reader-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.reader-button svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+#decrease-font,
+#increase-font {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  min-width: 56px;
+  min-height: 48px;
 }
 
 .reader-button:hover {

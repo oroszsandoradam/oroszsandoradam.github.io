@@ -45,6 +45,7 @@ layout: alap
       {%- endfor %}
     </ol>
   </details>
+  <script>if (window.matchMedia && matchMedia("(max-width: 720px)").matches) document.currentScript.previousElementSibling.removeAttribute("open");</script>
   {%- endif %}
   <article class="szoveg">
     {{ szoveg_html }}

@@ -12,21 +12,21 @@
     <header class="reader-header">
       <div class="header-inner">
         {%- if doc.mufaj == "Írás" %}{% assign vissza = "Vissza az írás oldalára" %}{% else %}{% assign vissza = "Vissza a tanulmány oldalára" %}{% endif %}
-        <a href="{{ doc.url | relative_url }}" class="reader-button" title="{{ vissza }}" aria-label="{{ vissza }}">⬅️</a>
+        <a href="{{ doc.url | relative_url }}" class="reader-button" title="{{ vissza }}" aria-label="{{ vissza }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
         <div class="reader-title">{{ doc.title }}</div>
-        <button id="toggle-toc" class="reader-button" title="Tartalomjegyzék" aria-label="Tartalomjegyzék" aria-expanded="false" aria-controls="toc">☰</button>
+        <button id="toggle-toc" class="reader-button" title="Tartalomjegyzék" aria-label="Tartalomjegyzék" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </header>
 
     <!-- ALSÓ SÁV (BEÁLLÍTÁSOK) -->
     <footer class="reader-footer">
       <div class="theme-controls">
-        <button id="theme-light-btn" class="reader-button theme-button" title="Világos téma" aria-label="Világos téma">☀️</button>
-        <button id="theme-dark-btn" class="reader-button theme-button" title="Sötét téma" aria-label="Sötét téma">🌙</button>
+        <button id="theme-light-btn" class="reader-button theme-button" title="Világos téma" aria-label="Világos téma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button id="theme-dark-btn" class="reader-button theme-button" title="Sötét téma" aria-label="Sötét téma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
       <div class="font-controls">
-        <button id="decrease-font" class="reader-button" title="Kisebb betű" aria-label="Kisebb betű">-</button>
-        <button id="increase-font" class="reader-button" title="Nagyobb betű" aria-label="Nagyobb betű">+</button>
+        <button id="decrease-font" class="reader-button" title="Kisebb betű" aria-label="Kisebb betű">A−</button>
+        <button id="increase-font" class="reader-button" title="Nagyobb betű" aria-label="Nagyobb betű">A+</button>
       </div>
     </footer>
     <nav id="toc"></nav>

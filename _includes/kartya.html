@@ -1,10 +1,11 @@
 {%- assign d = include.doc -%}
+{%- comment -%} Az egész kártya egyetlen érintési felület: a cím linkje (::after) kifeszül a kártyára. {%- endcomment -%}
 <article class="kartya">
-  <a class="kartya-kep{% if d.borito_fekvo %} fekvo{% endif %}{% unless d.borito %} ures{% endunless %}" href="{{ d.url | relative_url }}" tabindex="-1" aria-hidden="true">
+  <div class="kartya-kep{% if d.borito_fekvo %} fekvo{% endif %}{% unless d.borito %} ures{% endunless %}" aria-hidden="true">
     {%- if d.borito %}<img src="{{ d.borito | relative_url }}" alt="" loading="lazy">{% else %}<span>{{ d.title }}</span>{% endif -%}
-  </a>
+  </div>
   {%- if d.kategoriak %}
-  <div class="felirat">{% for k in d.kategoriak %}{% include kategoria-link.html k=k %}{% unless forloop.last %} · {% endunless %}{% endfor %}</div>
+  <div class="felirat">{{ d.kategoriak | join: " · " }}</div>
   {%- elsif d.mufaj == "Írás" %}
   <div class="felirat">Írás{% if d.olvasasi_ido %} · {{ d.olvasasi_ido }} perc{% endif %}</div>
   {%- endif %}
