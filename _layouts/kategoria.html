@@ -11,7 +11,7 @@ layout: alap
 {% include kategoriak-sav.html %}
 
 <section class="szakasz" aria-label="{{ page.kategoria }} – tanulmányok">
-  <div class="racs">
+  <div class="racs lista">
     {%- for d in lista %}
     {% include kartya.html doc=d %}
     {%- endfor %}
