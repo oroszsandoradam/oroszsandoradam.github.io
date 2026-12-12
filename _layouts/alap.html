@@ -16,13 +16,15 @@
       } catch (e) {}
     })();
   </script>
-  {% seo %}
+  {% capture seo_head %}{% seo %}{% endcapture %}
+  {{ seo_head | replace: 'content="summary"', 'content="summary_large_image"' }}
+  {% include megosztas.html adat=page %}
   <link rel="stylesheet" href="{{ '/assets/css/oldal.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }} – új tanulmányok és írások" href="{{ '/feed.xml' | relative_url }}">
-  <meta name="theme-color" content="#F6F2EA">
-  <link rel="icon" href="{{ '/assets/img/emblema.svg' | relative_url }}" type="image/svg+xml">
+  <meta name="theme-color" content="#FCF6EC">
+  <link rel="icon" href="{{ '/assets/img/emblema.svg' | relative_url }}?v=2" type="image/svg+xml">
 </head>
-<body>
+<body{% if page.layout == 'kezdolap' %} class="kezdolap"{% endif %}>
   <a class="ugras" href="#tartalom">Ugrás a tartalomhoz</a>
 
   <svg class="terkep" viewBox="0 0 500 510" aria-hidden="true" focusable="false">

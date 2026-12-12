@@ -1,0 +1,35 @@
+{%- assign adat = include.adat -%}
+{%- assign kartya = '/assets/img/megosztas/teologia-utkozben.jpg' -%}
+{%- assign kep_alt = site.title | append: ' – ' | append: site.author -%}
+{%- if adat.borito -%}
+  {%- assign azonosito = adat.url | split: '/' | last -%}
+  {%- assign jelolt = '/assets/img/megosztas/' | append: azonosito | append: '.jpg' -%}
+  {%- assign talalat = site.static_files | where: 'path', jelolt | first -%}
+  {%- if talalat -%}
+    {%- assign kartya = jelolt -%}
+    {%- assign kep_alt = adat.title | append: ' – ' | append: site.author -%}
+  {%- endif -%}
+{%- elsif adat.layout == 'rolam' -%}
+  {%- assign kartya = '/assets/img/megosztas/rolam.jpg' -%}
+  {%- assign kep_alt = site.author | append: ' portréja – ' | append: site.title -%}
+{%- endif -%}
+{%- assign kep_url = kartya | absolute_url | escape -%}
+{%- if include.olvaso -%}
+  {%- assign leiras = adat.description | default: adat.alcim | default: adat.content | strip_html | strip | normalize_whitespace | truncate: 200 -%}
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:url" content="{{ adat.url | absolute_url | escape }}">
+  <meta property="og:title" content="{{ adat.title | escape }}">
+  <meta property="og:description" content="{{ leiras | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ adat.title | escape }}">
+  <meta name="twitter:description" content="{{ leiras | escape }}">
+{%- endif %}
+  <meta property="og:image" content="{{ kep_url }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ kep_alt | escape }}">
+  <meta name="twitter:image" content="{{ kep_url }}">
+  <meta name="twitter:image:alt" content="{{ kep_alt | escape }}">

@@ -56,17 +56,17 @@
 
 /* Világos téma – a weboldal színeivel egyezően */
 :root {
-  --szin-hatter: #F6F2EA;
-  --szin-szoveg: #25221E;
-  --szin-link: #0F5C66;
-  --szin-link-hover: #0A454C;
+  --szin-hatter: #FCF6EC;
+  --szin-szoveg: #191712;
+  --szin-link: #004D4C;
+  --szin-link-hover: #006F6D;
   --szin-panel-hatter: rgba(255, 253, 248, 0.88);
-  --szin-panel-keret: rgba(37, 34, 30, 0.10);
+  --szin-panel-keret: #E2DBCE;
   --szin-panel-arnyek: rgba(37, 34, 30, 0.10);
   --szin-gomb-hatter: rgba(37, 34, 30, 0.05);
   --szin-gomb-hover: rgba(37, 34, 30, 0.08);
   --szin-gomb-kontener-hatter: rgba(37, 34, 30, 0.04);
-  --szin-gomb-aktiv-hatter: #0F5C66;
+  --szin-gomb-aktiv-hatter: #004D4C;
   --szin-gomb-aktiv-szoveg: #FFFFFF;
 }
 
@@ -76,7 +76,7 @@ body.dark-theme {
   --szin-szoveg: #ECE6DA;
   --szin-link: #7CC4CC;
   --szin-link-hover: #A6DCE1;
-  --szin-panel-hatter: rgba(38, 36, 34, 0.85);
+  --szin-panel-hatter: rgba(38, 36, 34, 0.95);
   --szin-panel-keret: rgba(236, 230, 218, 0.10);
   --szin-panel-arnyek: rgba(0, 0, 0, 0.35);
   --szin-gomb-kontener-hatter: rgba(236, 230, 218, 0.06);
@@ -93,6 +93,7 @@ body.dark-theme {
 
 html {
   font-size: 100%;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -109,8 +110,9 @@ body {
 /* ========================================================================== */
 
 main {
+  overflow-wrap: anywhere;
   margin: 0 auto;
-  padding: 2em 1em;
+  padding: max(64px, 2em) 1em 2em;
   font-size: 120%;
   /* Telefonon balra zárt (a keskeny sorban a sorkizárás nagy hézagokat hagy), nagyobb képernyőn sorkizárt */
   text-align: left;
@@ -151,11 +153,12 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 0px;
+  padding: 0;
   box-sizing: border-box;
 }
 
 .reader-title {
+  margin: 0;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
   font-size: 24px;
   font-weight: bold;
@@ -178,7 +181,7 @@ main {
 /* --- Footer, gombcsoport --- */
 .reader-footer {
   position: fixed;
-  bottom: 100px;
+  bottom: env(safe-area-inset-bottom, 0px);
   left: 0;
   width: 100%;
   padding: 24px;
@@ -201,13 +204,14 @@ main {
   padding: 8px;
   opacity: 0;
   transform: translateY(100px);
-  pointer-events: auto;
+  pointer-events: none;
   transition: opacity 0.4s ease-out, transform 0.4s ease-out;
   display: flex;
   align-items: center;
 }
 
 .reader-footer.is-visible>* {
+  pointer-events: auto;
   opacity: 1;
   transform: translateY(0);
 }
@@ -224,16 +228,12 @@ main {
   transition-delay: 0.1s;
 }
 
-.theme-controls,
-.font-controls {
-  gap: 4px;
-  background-color: transparent;
-  padding: 0;
-  box-shadow: none;
-  border: none;
-}
+
 
 nav#toc {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
   position: fixed;
   top: 0;
   right: 0;
@@ -262,22 +262,28 @@ nav#toc.open {
 /* ========================================================================== */
 /* 3. TARTALMI ELEMEK STÍLUSA (TIPOGRÁFIA)                                   */
 /* ========================================================================== */
-#content h1,
-#content h2,
+#content .fejezet,
 #content h3 {
   text-align: center;
 }
 
-#content h1 {
+#content .fejezet {
   font-size: 1.3rem;
+  margin-block: .67em;
 }
 
-#content h2 {
+#content .alcim-regi {
   font-size: 1.1rem;
+  margin-block: .83em;
 }
 
 #content h3 {
-  font-size: 1.0rem;
+  font-size: inherit;
+}
+
+#content .szerzoi-megjegyzes {
+  font-size: inherit;
+  margin-block: 1.33em;
 }
 
 #content ul,
@@ -332,8 +338,7 @@ nav#toc a.level-h3 {
 }
 
 /* Horgony-linkek scroll pozíció */
-#content h1,
-#content h2,
+#content .fejezet,
 #content h3,
 #content li[id^="fn:"],
 #content sup[id^="fnref:"] {
@@ -361,7 +366,7 @@ a:focus {
   display: flex;
   align-items: center;
   gap: 16px;
-  background-color: var(--szin-gomb-kontener-hatter);
+  background-color: var(--szin-panel-hatter);
   padding: 4px;
   border-radius: 8px;
 }
@@ -418,6 +423,7 @@ a:focus {
 /* A széles táblázat a saját helyén görgethető vízszintesen, így nem szélesíti ki
    az oldalt (különben a telefon kicsinyít, és a fejléc gombjai szétcsúsznak). */
 #content table {
+  overflow-wrap: normal;
   display: block;
   max-width: 100%;
   overflow-x: auto;
@@ -455,7 +461,7 @@ a:focus {
   main {
     text-align: justify;
     max-width: 70ch;
-    padding: 3em 2.5em;
+    padding: max(64px, 3em) 2.5em 3em;
   }
 
   .header-inner {
@@ -464,16 +470,12 @@ a:focus {
     padding: 0 16px;
   }
 
-  #content h1 {
+  #content .fejezet {
     font-size: 1.6rem;
   }
 
-  #content h2 {
+  #content .alcim-regi {
     font-size: 1.35rem;
-  }
-
-  #content h3 {
-    font-size: 1.15rem;
   }
 
   #content ul,
@@ -493,7 +495,7 @@ a:focus {
   nav#toc {
     top: 0;
     width: 320px;
-    right: calc((100vw - 70ch) / 2);
+    right: max(0px, (100% - 70ch) / 2);
     left: auto;
     height: 100vh;
     padding-top: 84px;
@@ -525,7 +527,72 @@ a:focus {
 
 @media (min-width: 1200px) {
   main {
-    padding-top: 4em;
+    padding-top: max(64px, 4em);
     padding-bottom: 4em;
   }
+}
+
+#reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 1003;
+  background: var(--szin-link);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.table-hint, .note-header, #note-link, #toc {
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.table-hint, #note-link {
+  font-size: 0.9rem;
+  color: var(--szin-link);
+}
+
+.table-hint {
+  text-align: left;
+  margin-bottom: 0.35em;
+}
+
+#note {
+  width: min(32rem, 92vw);
+  max-height: 75vh;
+  padding: 0 20px 20px;
+  background: var(--szin-hatter);
+  color: var(--szin-szoveg);
+  border: 1px solid var(--szin-panel-keret);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+#note::backdrop { background: rgb(20 18 15 / 55%); }
+html:has(#note[open]) { overflow: hidden; }
+
+.note-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--szin-hatter);
+  border-bottom: 1px solid var(--szin-panel-keret);
+  font-size: 1rem;
+}
+
+@media (max-width: 480px) {
+  #content blockquote { margin-inline: 0.65em; }
+  .reader-title { font-size: 18px; padding: 0 4px; }
+  .reader-footer { padding: 12px 4px; gap: 10px; }
+  .reader-footer > * { gap: 4px; }
+  .reader-button { padding-inline: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .reader-header, .reader-footer > *, nav#toc { transition: none; }
 }

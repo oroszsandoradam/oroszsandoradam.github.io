@@ -1,6 +1,5 @@
 {%- assign kat_oldalak = site.pages | where: "layout", "kategoria" | sort: "sorrend" -%}
-<section class="szakasz" aria-labelledby="kat-cim">
-  <h2 id="kat-cim">Témák</h2>
+{%- capture temak -%}
   <div class="cimkek">
     {%- for kp in kat_oldalak %}
       {%- assign db = site.tanulmanyok | where_exp: "d", "d.kategoriak contains kp.kategoria" | size -%}
@@ -9,4 +8,15 @@
       {%- endif %}
     {%- endfor %}
   </div>
+{%- endcapture -%}
+{% if page.kategoria %}
+<details class="temavalaszto" open>
+  <summary>Témák</summary>
+  {{ temak }}
+</details>
+{% else %}
+<section class="temavalaszto" aria-labelledby="kat-cim">
+  <h2 id="kat-cim">Témák</h2>
+  {{ temak }}
 </section>
+{% endif %}

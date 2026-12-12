@@ -1,0 +1,15 @@
+{%- comment -%}
+  A mű címe h1. A kéziratokban a ## és a ### is közvetlenül a fejezet alá tartozik.
+  A külön osztályok az eredeti tipográfiát őrzik. Az id-k változatlanok maradnak.
+{%- endcomment -%}
+{%- assign torzs = include.html
+  | replace: '<h2 ', '<h3 class="alcim-regi" '
+  | replace: '</h2>', '</h3>'
+  | replace: '<h1 ', '<h2 class="fejezet" '
+  | replace: '</h1>', '</h2>' -%}
+{%- comment -%} A fejezetek előtti szerzői megjegyzés önálló szakasz. {%- endcomment -%}
+{%- assign bevezetes = torzs | split: '<h2 class="fejezet"' | first -%}
+{%- if bevezetes contains '<h4 ' -%}
+  {%- assign torzs = torzs | replace_first: '<h4 ', '<h2 class="szerzoi-megjegyzes" ' | replace_first: '</h4>', '</h2>' -%}
+{%- endif -%}
+{{- torzs -}}

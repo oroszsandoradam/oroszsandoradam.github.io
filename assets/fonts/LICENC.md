@@ -1,3 +1,9 @@
+---
+title: Betűtípusok
+permalink: /assets/fonts/LICENC.html
+sitemap: false
+---
+
 # Betűtípusok
 
 - **Newsreader** – Copyright 2020 The Newsreader Project Authors. SIL Open Font License 1.1.

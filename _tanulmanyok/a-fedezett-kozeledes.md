@@ -10,6 +10,8 @@ doi: 10.5281/zenodo.20579180
 szoveg: a_fedezett_kozeledes.md
 olvaso: /olvaso/a_fedezett_kozeledes.html
 borito: /tanulmanyok/a-fedezett-kozeledes/cover.jpg
+konyvkep: /tanulmanyok/a-fedezett-kozeledes/konyv.png
+konyvkep_webp: /tanulmanyok/a-fedezett-kozeledes/konyv.webp
 ---
 A tanulmány a Tóra kultikus rendjének belső szerkezetét vizsgálja három összefüggő kérdés mentén: hogyan járulhat a bűnös, tisztátalansággal érintett ember a szent Isten elé úgy, hogy életben maradjon; mi a vér szerepe ebben a közeledésben; és mi az emberi oldali alap. A vizsgálat egy külön írás megalapozása, amely a vér újszövetségi szerepeit rendszerezi.
 

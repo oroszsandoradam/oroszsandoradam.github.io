@@ -3,11 +3,37 @@ layout: alap
 ---
 {%- comment -%}
   Kezdőlap: balra a legutóbbi tanulmányok idővonalon (a legfrissebb nagy képpel),
-  jobbra idézet, kiemelt tanulmány, témák és írások. Telefonon egymás alatt.
+  jobbra idézet, kiemelt tanulmány, témák és írások. Telefonon az idézet és a kiemelt tanulmány az első cikket követi.
 {%- endcomment -%}
 {%- assign tanulmanyok = site.tanulmanyok | sort: "date" | reverse -%}
 {%- assign irasok = site.irasok | sort: "date" | reverse -%}
 {%- assign kat_oldalak = site.pages | where: "layout", "kategoria" | sort: "sorrend" -%}
+{%- capture bemutatkozas -%}
+  <div class="kezdo-blokk">
+    <blockquote class="idezet">{{ page.idezet }}</blockquote>
+    <strong class="idezet-szerzo">{{ site.author }}</strong>
+    <a class="tovabb" href="{{ '/rolam/' | relative_url }}">Bővebben rólam →</a>
+  </div>
+  {%- assign k = site.tanulmanyok | where: "slug", page.kiemelt | first %}
+  {%- if k %}
+  <div class="kezdo-blokk{% if k.konyvkep %} konyv-blokk{% endif %}">
+    <h2 class="kis-cim">Kiemelt tanulmány</h2>
+    <a class="kiemelt-konyv" href="{{ k.url | relative_url }}">
+      {%- if k.konyvkep %}
+      <picture>
+        {%- if k.konyvkep_webp %}
+        <source type="image/webp" srcset="{{ k.konyvkep_webp | relative_url }}">
+        {%- endif %}
+        <img class="konyvkep" src="{{ k.konyvkep | relative_url }}" alt="{{ k.title | escape }}" width="411" height="411">
+      </picture>
+      {%- else %}
+        {%- if k.borito %}<img src="{{ k.borito | relative_url }}" alt="" width="800" height="1277" loading="lazy">{% endif %}
+      <span>{{ k.title }}</span>
+      {%- endif %}
+    </a>
+  </div>
+  {%- endif %}
+{%- endcapture -%}
 <h1 class="rejtett">{{ site.title }} – {{ site.author }}</h1>
 <div class="kezdo">
   <section class="ut" aria-label="Legutóbbi tanulmányok">
@@ -23,40 +49,28 @@ layout: alap
         {%- if d.kep_fekvo %}
       <a class="ut-hero" href="{{ d.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ d.kep_fekvo | relative_url }}" alt="" width="858" height="394"></a>
         {%- elsif d.borito %}
-      <a class="ut-borito" href="{{ d.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ d.borito | relative_url }}" alt=""></a>
+      <a class="ut-borito" href="{{ d.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ d.borito | relative_url }}" alt="" width="800" height="1277"></a>
         {%- endif %}
       {%- endif %}
       <p class="ut-kivonat">{{ d.kerdes | default: d.description }}</p>
       <a class="tovabb" href="{{ d.url | relative_url }}" aria-label="Tovább olvasom: {{ d.title }}">Tovább olvasom →</a>
     </article>
+    {%- if elso %}
+    <div class="bemutatkozas-mobil">{{ bemutatkozas }}</div>
+    {%- endif %}
     {%- endfor %}
     <p class="ut-mind"><a class="tovabb" href="{{ '/tanulmanyok/' | relative_url }}">Minden tanulmány →</a></p>
   </section>
 
   <aside class="kezdo-oldal">
-    <div class="kezdo-blokk">
-      <blockquote class="idezet">{{ page.idezet }}</blockquote>
-      <strong class="idezet-szerzo">{{ site.author }}</strong>
-      <a class="tovabb" href="{{ '/rolam/' | relative_url }}">Bővebben rólam →</a>
-    </div>
+    <div class="bemutatkozas-oldalt">{{ bemutatkozas }}</div>
 
-    {%- assign k = site.tanulmanyok | where: "slug", page.kiemelt | first %}
-    {%- if k %}
-    <div class="kezdo-blokk">
-      <h2 class="kis-cim">Kiemelt tanulmány</h2>
-      <a class="kiemelt-konyv" href="{{ k.url | relative_url }}">
-        {%- if k.borito %}<img src="{{ k.borito | relative_url }}" alt="" loading="lazy">{% endif %}
-        <span>{{ k.title }}</span>
-      </a>
-    </div>
-    {%- endif %}
-
-    <div class="kezdo-blokk">
+    <div class="kezdo-blokk temak-blokk">
       <h2 class="kis-cim">Témák</h2>
       <p class="temak">
         {%- for kp in kat_oldalak %}
         {%- assign db = site.tanulmanyok | where_exp: "d", "d.kategoriak contains kp.kategoria" | size %}
-        {%- if db > 0 %}{% unless forloop.first %}<span aria-hidden="true"> · </span>{% endunless %}<a href="{{ kp.url | relative_url }}">{{ kp.kategoria }}</a>{% endif %}
+        {%- if db > 0 %}<a href="{{ kp.url | relative_url }}">{{ kp.kategoria }}</a>{% endif %}
         {%- endfor %}
       </p>
     </div>

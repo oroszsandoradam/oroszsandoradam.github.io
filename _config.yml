@@ -43,6 +43,7 @@ defaults:
 exclude:
   - temp.md
   - README.md
+  - PROJEKT.md
 
 plugins:
   - jekyll-seo-tag

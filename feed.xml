@@ -23,7 +23,12 @@ sitemap: false
     {%- for k in d.kategoriak %}
     <category term="{{ k | xml_escape }}"/>
     {%- endfor %}
-    <summary type="html">{{ d.content | strip_html | truncatewords: 80 | xml_escape }}</summary>
+    {%- assign osszefoglalo = d.content | strip_html -%}
+    {%- assign szoveg = osszefoglalo | strip -%}
+    {%- if szoveg == "" -%}
+      {%- assign osszefoglalo = d.description | default: d.alcim | default: d.title | strip_html -%}
+    {%- endif %}
+    <summary type="html">{{ osszefoglalo | truncatewords: 80 | xml_escape }}</summary>
   </entry>
   {%- endfor %}
 </feed>

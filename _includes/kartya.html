@@ -2,14 +2,14 @@
 {%- comment -%} Az egész kártya egyetlen érintési felület: a cím linkje (::after) kifeszül a kártyára. {%- endcomment -%}
 <article class="kartya">
   <div class="kartya-kep{% if d.borito_fekvo %} fekvo{% endif %}{% unless d.borito %} ures{% endunless %}" aria-hidden="true">
-    {%- if d.borito %}<img src="{{ d.borito | relative_url }}" alt="" loading="lazy">{% else %}<span>{{ d.title }}</span>{% endif -%}
+    {%- if d.borito %}<img src="{{ d.borito | relative_url }}" alt="" width="800" height="1277" loading="lazy">{% else %}<span>{{ d.title }}</span>{% endif -%}
   </div>
   {%- if d.kategoriak %}
   <div class="felirat">{{ d.kategoriak | join: " · " }}</div>
   {%- elsif d.mufaj == "Írás" %}
   <div class="felirat">Írás{% if d.olvasasi_ido %} · {{ d.olvasasi_ido }} perc{% endif %}</div>
   {%- endif %}
-  <h3><a href="{{ d.url | relative_url }}">{{ d.title }}</a></h3>
+  <h2><a href="{{ d.url | relative_url }}">{{ d.title }}</a></h2>
   {%- if d.alcim %}<p class="alcim">{{ d.alcim }}</p>{% endif %}
   <p class="datum">{% include datum.html d=d.date %}</p>
 </article>

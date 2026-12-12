@@ -1,203 +1,224 @@
-// --- START OF FILE reader-script.js ---
-
-document.addEventListener("DOMContentLoaded", function () {
-  // --- VÁLTOZÓK DEFINIÁLÁSA ---
-  const bodyElement = document.body;
-  const rootElement = document.documentElement;
+document.addEventListener("DOMContentLoaded", () => {
+  const root = document.documentElement;
   const content = document.getElementById("content");
-  const tocContainer = document.getElementById("toc");
-  const readerHeader = document.querySelector(".reader-header");
-  const readerFooter = document.querySelector(".reader-footer");
-  const mainContent = document.getElementById("content");
-  const toggleTocButton = document.getElementById("toggle-toc");
-  const increaseFontBtn = document.getElementById("increase-font");
-  const decreaseFontBtn = document.getElementById("decrease-font");
-  const themeLightBtn = document.getElementById("theme-light-btn");
-  const themeDarkBtn = document.getElementById("theme-dark-btn");
-  let currentScale = 1.0;
+  const header = document.querySelector(".reader-header");
+  const footer = document.querySelector(".reader-footer");
+  const toc = document.getElementById("toc");
+  const toggle = document.getElementById("toggle-toc");
+  const note = document.getElementById("note");
+  const progress = document.getElementById("reading-progress");
 
-  // --- SEGÉDFÜGGVÉNYEK A PANELEKHEZ ---
-  function setTocOpen(open) {
-    if (!tocContainer) return;
-    tocContainer.classList.toggle("open", open);
-    if (toggleTocButton) {
-      toggleTocButton.setAttribute("aria-expanded", open ? "true" : "false");
+  // Privát böngészéskor a tárhely le lehet tiltva.
+  function read(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Csak erre a megnyitásra érvényes. */ }
+  }
+
+  function showControls(visible) {
+    header.classList.toggle("is-visible", visible);
+    footer.classList.toggle("is-visible", visible);
+    if (!visible) openToc(false);
+  }
+
+  function openToc(open) {
+    toc.inert = !open;
+    toc.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  // A korábban megosztott fejezetlinkek azonosítói maradjanak érvényesek.
+  const headings = content.querySelectorAll("h2.fejezet");
+  headings.forEach((heading) => {
+    const link = document.createElement("a");
+    heading.id = heading.textContent.trim().replace(/\s+/g, "-")
+      .toLowerCase().replace(/[^a-z0-9-]/g, "");
+    link.href = "#" + heading.id;
+    link.textContent = heading.textContent;
+    toc.append(link);
+  });
+  if (!headings.length) toggle.style.display = "none";
+  toggle.addEventListener("click", (event) => {
+    openToc(toc.inert);
+    if (!toc.inert && event.detail === 0) toc.firstElementChild.focus();
+  });
+  toc.addEventListener("click", (event) => {
+    if (event.target.closest("a")) showControls(false);
+  });
+  toc.addEventListener("focusout", (event) => {
+    if (!toc.contains(event.relatedTarget) && event.relatedTarget !== toggle) openToc(false);
+  });
+  for (const bar of [header, footer]) {
+    bar.addEventListener("focusin", () => showControls(true));
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || note.open) return;
+    if (!toc.inert) {
+      openToc(false);
+      toggle.focus();
+    } else showControls(false);
+  });
+  document.body.addEventListener("click", (event) => {
+    if (event.target.closest("a, button, header, footer, nav, dialog") || !getSelection().isCollapsed) return;
+    showControls(!header.classList.contains("is-visible"));
+  });
+
+  if (!location.hash && !read("readerControlsSeen")) {
+    showControls(true);
+    save("readerControlsSeen", "1");
+    const timer = setTimeout(() => showControls(false), 3000);
+    for (const type of ["pointerdown", "keydown", "focusin", "click"]) {
+      document.addEventListener(type, () => clearTimeout(timer), { once: true, capture: true });
     }
   }
-  function showUi() {
-    if (readerHeader) readerHeader.classList.add("is-visible");
-    if (readerFooter) readerFooter.classList.add("is-visible");
-  }
-  function hideUi() {
-    if (readerHeader) readerHeader.classList.remove("is-visible");
-    if (readerFooter) readerFooter.classList.remove("is-visible");
-    setTocOpen(false);
-  }
 
-  // --- TARTALOMJEGYZÉK GENERÁLÁSA ---
-  if (content && tocContainer) {
-    const headers = content.querySelectorAll("h1");
-    //const headers = content.querySelectorAll("h1, h2, h3");
-    if (headers.length > 0) {
-      headers.forEach((h) => {
-        const link = document.createElement("a");
-        const id = h.textContent
-          .trim()
-          .replace(/\s+/g, "-")
-          .toLowerCase()
-          .replace(/[^a-z0-9-]/g, "");
-        h.id = id;
-        link.href = "#" + id;
-        link.textContent = h.textContent;
-
-        if (h.tagName === "H2") {
-          link.classList.add("level-h2");
-        }
-        if (h.tagName === "H3") {
-          link.classList.add("level-h3");
-        }
-
-        tocContainer.appendChild(link);
-      });
-    } else {
-      if (toggleTocButton) {
-        toggleTocButton.style.display = "none";
-      }
-      tocContainer.innerHTML = "<p>Nincsenek fejezetcímek.</p>";
-    }
-  }
-
-  // --- BECSÚSZÓ MENÜ (TOC) VEZÉRLÉSE ---
-  if (toggleTocButton) {
-    toggleTocButton.addEventListener("click", function () {
-      setTocOpen(!tocContainer.classList.contains("open"));
-    });
-  }
-  if (tocContainer) {
-    tocContainer.addEventListener("click", function (e) {
-      // Ha a tartalomjegyzéken belül egy linkre ('A' tag) kattint a felhasználó,
-      // bezárjuk az összes UI elemet
-      if (e.target.tagName === "A") {
-        hideUi();
-      }
-    });
-  }
-
-  // --- BETŰMÉRET ÁLLÍTÁSA ÉS MENTÉSE ---
-  function applyScale(scale) {
-    currentScale = Math.round(scale * 100) / 100;
-    rootElement.style.fontSize = Math.round(currentScale * 100) + "%";
-  }
-  const savedScale = parseFloat(localStorage.getItem("readerFontScale"));
-  if (savedScale >= 0.7 && savedScale <= 1.8) {
-    applyScale(savedScale);
-  }
-  if (increaseFontBtn && decreaseFontBtn) {
-    increaseFontBtn.addEventListener("click", function () {
-      if (currentScale < 1.8) {
-        applyScale(currentScale + 0.05);
-        localStorage.setItem("readerFontScale", currentScale);
-      }
-    });
-    decreaseFontBtn.addEventListener("click", function () {
-      if (currentScale > 0.7) {
-        applyScale(currentScale - 0.05);
-        localStorage.setItem("readerFontScale", currentScale);
-      }
-    });
-  }
-
-  // --- TÉMAVÁLTÁS ÉS MENTÉS ---
   function applyTheme(theme) {
-    if (theme === "dark") {
-      bodyElement.classList.add("dark-theme");
-      themeDarkBtn.classList.add("active");
-      themeLightBtn.classList.remove("active");
-    } else {
-      bodyElement.classList.remove("dark-theme");
-      themeLightBtn.classList.add("active");
-      themeDarkBtn.classList.remove("active");
+    document.body.classList.toggle("dark-theme", theme === "dark");
+    for (const name of ["light", "dark"]) {
+      const button = document.getElementById("theme-" + name + "-btn");
+      button.classList.toggle("active", theme === name);
+      button.setAttribute("aria-pressed", String(theme === name));
+    }
+  }
+  applyTheme(read("readerTheme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  for (const theme of ["light", "dark"]) {
+    document.getElementById("theme-" + theme + "-btn").addEventListener("click", () => {
+      applyTheme(theme);
+      save("readerTheme", theme);
+    });
+  }
+
+  // Az eredeti hivatkozás új lapon és JavaScript nélkül is használható.
+  const noteLink = document.getElementById("note-link");
+  content.addEventListener("click", (event) => {
+    const ref = event.target.closest("a.footnote");
+    if (!ref || !note.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const source = document.getElementById(decodeURIComponent(ref.hash.slice(1)));
+    if (!source) return;
+    event.preventDefault();
+    const copy = source.cloneNode(true);
+    copy.querySelectorAll(".reversefootnote").forEach(link => link.remove());
+    copy.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+    document.getElementById("note-title").textContent = ref.textContent + ". lábjegyzet";
+    document.getElementById("note-text").replaceChildren(...copy.childNodes);
+    noteLink.href = ref.hash;
+    showControls(false);
+    note.showModal();
+    note.scrollTop = 0;
+  });
+  note.addEventListener("click", (event) => {
+    if (event.target.closest("button, a")) note.close();
+    if (event.target !== note) return;
+    const rect = note.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) note.close();
+  });
+
+  const tables = Array.from(content.querySelectorAll("table"), table => {
+    const hint = document.createElement("div");
+    hint.className = "table-hint";
+    hint.textContent = "↔ Oldalra görgethető";
+    hint.hidden = true;
+    table.before(hint);
+    return { table, hint };
+  });
+  function checkTables() {
+    for (const { table, hint } of tables) {
+      hint.hidden = table.scrollWidth <= table.clientWidth;
+      if (hint.hidden) table.removeAttribute("tabindex");
+      else table.tabIndex = 0;
     }
   }
 
-  function setThemeAndSave(theme) {
-    applyTheme(theme);
-    localStorage.setItem("readerTheme", theme); // Egyedi név a mentésnek
-  }
-
-  if (themeLightBtn && themeDarkBtn) {
-    themeLightBtn.addEventListener("click", () => setThemeAndSave("light"));
-    themeDarkBtn.addEventListener("click", () => setThemeAndSave("dark"));
-
-    // Oldalbetöltéskor ellenőrizzük a mentett témát
-    const savedTheme = localStorage.getItem("readerTheme");
-    if (savedTheme) {
-      applyTheme(savedTheme);
+  // Az első látható szövegblokk és a blokkon belüli arány tördeléskor is használható.
+  const blocks = Array.from(content.querySelectorAll(
+    ":scope > :not(.table-hint, .footnotes, ol, ul), :scope > ol > li, :scope > ul > li, .footnotes li"
+  ));
+  const key = "readerPosition:" + location.pathname;
+  let position = null;
+  let ready = false;
+  let pending;
+  function capture() {
+    if (scrollY <= 0) return null;
+    let index = 0;
+    let stop = blocks.length;
+    while (index < stop) {
+      const mid = Math.floor((index + stop) / 2);
+      if (blocks[mid].getBoundingClientRect().bottom > 0) stop = mid;
+      else index = mid + 1;
     }
-    // Ha nincs mentett téma, a rendszerbeállítást vesszük alapul
-    else if (
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
-    ) {
-      applyTheme("dark");
-    } else {
-      applyTheme("light"); // Alapértelmezett
+    if (index === blocks.length) return { end: true };
+    const rect = blocks[index].getBoundingClientRect();
+    return { index, fraction: -rect.top / Math.max(1, rect.height) };
+  }
+  function restore(place) {
+    if (!place) return;
+    if (place.end) return scrollTo(0, root.scrollHeight);
+    const block = blocks[place.index];
+    if (!block || !Number.isFinite(place.fraction)) return;
+    const rect = block.getBoundingClientRect();
+    scrollTo(0, scrollY + rect.top + rect.height * place.fraction);
+  }
+  function updateProgress() {
+    const height = root.scrollHeight - root.clientHeight;
+    const ratio = height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0;
+    progress.style.transform = "scaleX(" + ratio + ")";
+  }
+  function persist() {
+    if (!pending) return;
+    clearTimeout(pending);
+    pending = null;
+    position = capture();
+    save(key, JSON.stringify(position));
+  }
+
+  let scale = Math.round(Number(read("readerFontScale")) * 100);
+  if (!(scale >= 70 && scale <= 180)) scale = 100;
+  function applyScale(value) {
+    const place = capture();
+    scale = Math.max(70, Math.min(180, value));
+    root.style.fontSize = scale + "%";
+    checkTables();
+    restore(place);
+    updateProgress();
+  }
+  applyScale(scale);
+  for (const [id, delta] of [["increase-font", 5], ["decrease-font", -5]]) {
+    document.getElementById(id).addEventListener("click", () => {
+      applyScale(scale + delta);
+      save("readerFontScale", scale / 100);
+    });
+  }
+
+  document.fonts.ready.then(() => {
+    checkTables();
+    if (location.hash) {
+      const id = location.hash.slice(1);
+      try { document.getElementById(decodeURIComponent(id))?.scrollIntoView(); }
+      catch { /* Hibásan kódolt hivatkozás. */ }
+    } else if (!scrollY) {
+      try { restore(JSON.parse(read(key))); } catch { /* Hibás mentés. */ }
     }
-  }
-
-  // --- FEJLÉC, LÁBLÉC ÉS TOC KEZELÉSE KATTINTÁSRA ---
-  if (readerHeader && readerFooter && mainContent && tocContainer) {
-    // FIGYELJÜK AZ EGÉSZ BODY-T!
-    document.body.addEventListener("click", (event) => {
-      // Ha linkre kattint, ne csináljon semmit
-      if (event.target.closest("a")) {
-        return;
-      }
-
-      // Megnézzük, hogy a UI látható-e (elég csak az egyiket ellenőrizni)
-      const isUiVisible = readerHeader.classList.contains("is-visible");
-
-      // Ha bármi látható volt, bezárunk mindent
-      if (isUiVisible) {
-        hideUi();
-      }
-      // Ha minden zárva volt, megnyitjuk a paneleket
-      else {
-        showUi();
-      }
-    });
-
-    // --- BILLENTYŰZETES KEZELÉS ---
-    // Ha Tab-bal egy gombra/linkre lép a felhasználó, a panelek megjelennek
-    readerHeader.addEventListener("focusin", showUi);
-    readerFooter.addEventListener("focusin", showUi);
-    tocContainer.addEventListener("focusin", function () {
-      showUi();
-      setTocOpen(true);
-    });
-    tocContainer.addEventListener("focusout", function (event) {
-      if (!tocContainer.contains(event.relatedTarget)) {
-        setTocOpen(false);
-      }
-    });
-    // Esc: minden panel bezárása
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        hideUi();
-      }
-    });
-
-    // Megakadályozzuk, hogy a paneleken belüli kattintás bezárja a UI-t
-    readerHeader.addEventListener("click", (event) => {
-      event.stopPropagation();
-    });
-    readerFooter.addEventListener("click", (event) => {
-      event.stopPropagation();
-    });
-    tocContainer.addEventListener("click", (event) => {
-      if (event.target.tagName !== "A") {
-        event.stopPropagation();
-      }
-    });
-  }
+    position = capture();
+    updateProgress();
+    ready = true;
+  });
+  let width = root.clientWidth;
+  window.addEventListener("resize", () => {
+    checkTables();
+    if (ready && width !== root.clientWidth) restore(position);
+    width = root.clientWidth;
+    updateProgress();
+  });
+  window.addEventListener("scroll", () => {
+    updateProgress();
+    if (!ready) return;
+    clearTimeout(pending);
+    pending = setTimeout(persist, 250);
+  }, { passive: true });
+  window.addEventListener("pagehide", persist);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) persist();
+  });
 });

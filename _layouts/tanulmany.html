@@ -19,7 +19,7 @@ layout: alap
     {% include adatok.html %}
   </div>
   {%- if page.borito %}
-  <img class="nyito-kep{% if page.borito_fekvo %} fekvo{% endif %}" src="{{ page.borito | relative_url }}" alt="{{ page.title }} – borítókép">
+  <img class="nyito-kep{% if page.borito_fekvo %} fekvo{% endif %}" src="{{ page.borito | relative_url }}" alt="{{ page.title }} – borítókép" width="800" height="1277">
   {%- endif %}
 </section>
 
@@ -48,7 +48,7 @@ layout: alap
   <script>if (window.matchMedia && matchMedia("(max-width: 720px)").matches) document.currentScript.previousElementSibling.removeAttribute("open");</script>
   {%- endif %}
   <article class="szoveg">
-    {{ szoveg_html }}
+    {% include cimsorok.html html=szoveg_html %}
   </article>
 </div>
 

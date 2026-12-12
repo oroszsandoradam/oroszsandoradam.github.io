@@ -1,0 +1,13 @@
+# Helyi munkafájlok
+/temp.md
+/PROJEKT.md
+
+# Jekyll
+/_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+
+# Operációs rendszer
+.DS_Store
+Thumbs.db

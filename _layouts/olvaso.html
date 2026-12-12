@@ -6,14 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{ doc.title }} – Online olvasó</title>
     <link rel="canonical" href="{{ doc.url | absolute_url }}" />
-    <link rel="stylesheet" href="{{ '/assets/css/reader-style.css' | relative_url }}" />
+    {% include megosztas.html adat=doc olvaso=true %}
+    <link rel="stylesheet" href="{{ '/assets/css/reader-style.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   </head>
   <body>
+    <div id="reading-progress" aria-hidden="true"></div>
     <header class="reader-header">
       <div class="header-inner">
         {%- if doc.mufaj == "Írás" %}{% assign vissza = "Vissza az írás oldalára" %}{% else %}{% assign vissza = "Vissza a tanulmány oldalára" %}{% endif %}
         <a href="{{ doc.url | relative_url }}" class="reader-button" title="{{ vissza }}" aria-label="{{ vissza }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-        <div class="reader-title">{{ doc.title }}</div>
+        <h1 class="reader-title">{{ doc.title }}</h1>
         <button id="toggle-toc" class="reader-button" title="Tartalomjegyzék" aria-label="Tartalomjegyzék" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </header>
@@ -29,11 +31,20 @@
         <button id="increase-font" class="reader-button" title="Nagyobb betű" aria-label="Nagyobb betű">A+</button>
       </div>
     </footer>
-    <nav id="toc"></nav>
+    <nav id="toc" aria-label="Tartalomjegyzék" inert></nav>
     <main id="content">
       {% capture tartalom %}{% include {{ doc.szoveg }} %}{% endcapture %}
-      {{ tartalom | markdownify }}
+      {%- assign szoveg_html = tartalom | markdownify -%}
+      {% include cimsorok.html html=szoveg_html %}
     </main>
-    <script src="{{ '/assets/js/reader-script.js' | relative_url }}"></script>
+    <dialog id="note" aria-labelledby="note-title">
+      <div class="note-header">
+        <strong id="note-title"></strong>
+        <button type="button" class="reader-button" aria-label="Bezárás" autofocus>×</button>
+      </div>
+      <div id="note-text"></div>
+      <a id="note-link">Ugrás a lábjegyzethez</a>
+    </dialog>
+    <script src="{{ '/assets/js/reader-script.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   </body>
 </html>

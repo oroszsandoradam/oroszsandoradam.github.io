@@ -3,6 +3,17 @@
 (function () {
   var root = document.documentElement;
 
+  // A témaoldalakon mobilon a tanulmányok kerüljenek előtérbe.
+  var temavalaszto = document.querySelector("details.temavalaszto");
+  if (temavalaszto) {
+    var mobil = window.matchMedia("(max-width: 720px)");
+    function temavalasztoFrissit() {
+      temavalaszto.open = !mobil.matches;
+    }
+    temavalasztoFrissit();
+    mobil.addEventListener("change", temavalasztoFrissit);
+  }
+
   // --- Téma ---
   var temaGomb = document.querySelector(".temavalto");
   function temaFrissit() {

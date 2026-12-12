@@ -11,7 +11,7 @@ layout: alap
   {%- if page.doi %}
   <div class="iras-adatok">
     {%- if page.borito %}
-    <img class="iras-kep" src="{{ page.borito | relative_url }}" alt="{{ page.title }} – borítókép">
+    <img class="iras-kep" src="{{ page.borito | relative_url }}" alt="{{ page.title }} – borítókép" width="800" height="1277">
     {%- endif %}
     <div>{% include adatok.html %}</div>
   </div>
@@ -24,11 +24,12 @@ layout: alap
   <div class="bevezeto">{{ content }}</div>
     {%- endif %}
   <div class="szoveg">
-    {{ nyers | markdownify }}
+    {%- assign szoveg_html = nyers | markdownify -%}
+    {% include cimsorok.html html=szoveg_html %}
   </div>
   {%- else %}
   <div class="szoveg">
-    {{ content }}
+    {% include cimsorok.html html=content %}
   </div>
   {%- endif %}
 </article>
