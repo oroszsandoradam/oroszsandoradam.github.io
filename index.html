@@ -2,8 +2,9 @@
 layout: alap
 ---
 {%- assign tanulmanyok = site.tanulmanyok | sort: "date" | reverse -%}
-{%- assign irasok = site.irasok | sort: "date" | reverse -%}
 {%- assign legujabb = tanulmanyok | first -%}
+{%- assign mind = site.tanulmanyok | concat: site.irasok | sort: "date" | reverse -%}
+{%- assign kat_oldalak = site.pages | where: "layout", "kategoria" | sort: "sorrend" -%}
 
 <section class="bemutatkozas">
   <h1>{{ site.tagline }}</h1>
@@ -31,28 +32,39 @@ layout: alap
   </div>
 </section>
 
-{% include kategoriak-sav.html %}
-
-<section class="szakasz" aria-labelledby="tan-cim">
+<section class="szakasz" aria-labelledby="leg-cim">
   <div class="szakasz-fej">
-    <h2 id="tan-cim">Tanulmányok</h2>
-    <a href="{{ '/tanulmanyok/' | relative_url }}">Mind a {{ tanulmanyok.size }} tanulmány →</a>
+    <h2 id="leg-cim">Legutóbbiak</h2>
+    <span class="szakasz-linkek">
+      <a href="{{ '/tanulmanyok/' | relative_url }}">Tanulmányok →</a>
+      <a href="{{ '/irasok/' | relative_url }}">Írások →</a>
+    </span>
   </div>
   <div class="racs racs-fo">
-    {%- for d in tanulmanyok offset: 1 limit: 8 %}
+    {%- assign db = 0 -%}
+    {%- for d in mind -%}
+      {%- if d.url == legujabb.url or db >= 4 %}{% continue %}{% endif -%}
+      {%- assign db = db | plus: 1 %}
     {% include kartya.html doc=d %}
     {%- endfor %}
   </div>
 </section>
 
-<section class="szakasz" aria-labelledby="iras-cim">
-  <div class="szakasz-fej">
-    <h2 id="iras-cim">Írások</h2>
-    <a href="{{ '/irasok/' | relative_url }}">Az összes írás →</a>
-  </div>
-  <div class="racs racs-fo">
-    {%- for d in irasok limit: 4 %}
-    {% include kartya.html doc=d %}
+<section class="szakasz" aria-labelledby="irany-cim">
+  <h2 id="irany-cim">Kutatási irányok</h2>
+  <div class="iranyok">
+    {%- for kp in kat_oldalak %}
+      {%- assign lista = site.tanulmanyok | where_exp: "d", "d.kategoriak contains kp.kategoria" | sort: "date" | reverse -%}
+      {%- if lista.size > 0 %}
+      {%- assign utolso = lista | first %}
+    <article class="irany">
+      <h3><a href="{{ kp.url | relative_url }}">{{ kp.kategoria }}</a> <span class="irany-db">{{ lista.size }} tanulmány</span></h3>
+      {%- if kp.leiras %}
+      <p class="irany-leiras">{{ kp.leiras }}</p>
+      {%- endif %}
+      <p class="irany-utolso"><span>Legutóbb:</span> <a href="{{ utolso.url | relative_url }}">{{ utolso.title }}</a></p>
+    </article>
+      {%- endif %}
     {%- endfor %}
   </div>
 </section>

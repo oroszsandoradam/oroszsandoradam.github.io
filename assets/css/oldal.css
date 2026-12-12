@@ -213,6 +213,19 @@ h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 .kartya .datum { margin: 0; }
 .kartya .felirat { font-size: .75rem; }
 
+/* Főoldal: rovatlinkek és kutatási irányok */
+.szakasz-linkek { display: inline-flex; flex-wrap: wrap; gap: 4px 20px; }
+.iranyok { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.irany { padding: 24px 26px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.irany h3 { margin: 0; font-size: 1.625rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.irany h3 a { text-decoration: none; display: inline-block; padding: 6px 0; margin: -6px 0; }
+.irany h3 a:hover { text-decoration: underline; color: var(--accent); }
+.irany-db { font-family: var(--sans); font-size: .875rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.irany-leiras { margin: 0; color: var(--muted); line-height: 1.5; }
+.irany-utolso { margin: 4px 0 0; font-family: var(--sans); font-size: .875rem; color: var(--muted); }
+.irany-utolso a { color: var(--accent); text-decoration: none; display: inline-block; padding: 8px 0; margin: -8px 0; }
+.irany-utolso a:hover { text-decoration: underline; }
+
 /* Lista nézet (Tanulmányok, Írások, kategóriák): kis borító balra, szöveg jobbra */
 .racs.lista { grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 32px 48px; }
 .racs.lista .kartya { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 24px; row-gap: 6px; align-content: start; align-items: start; }

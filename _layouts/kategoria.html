@@ -5,7 +5,10 @@ layout: alap
 <nav class="morzsa" aria-label="Morzsamenü"><a href="{{ '/kategoriak/' | relative_url }}">Kategóriák</a></nav>
 <section class="oldalfej">
   <h1>{{ page.kategoria }}</h1>
-  <p>{{ lista.size }} tanulmány ebben a kategóriában.</p>
+  {%- if page.leiras %}
+  <p>{{ page.leiras }}</p>
+  {%- endif %}
+  <p class="megjegyzes">{{ lista.size }} tanulmány ebben a kategóriában.</p>
 </section>
 
 {% include kategoriak-sav.html %}
