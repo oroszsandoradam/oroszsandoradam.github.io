@@ -7,7 +7,9 @@ layout: alap
     <img class="rolam-foto" src="{{ page.foto | relative_url }}" alt="{{ site.author }}" width="240" height="240">
     {%- endif %}
     <div>
-      <p class="felirat">{{ page.title }}</p>
+      {%- if page.felirat %}
+      <p class="felirat">{{ page.felirat }}</p>
+      {%- endif %}
       <h1>{{ page.cim | default: page.title }}</h1>
       <p class="rolam-nev">{{ site.author }}</p>
     </div>
@@ -15,4 +17,19 @@ layout: alap
   <div class="szoveg">
     {{ content }}
   </div>
+  {%- if page.legujabb %}
+  {%- assign mind = site.tanulmanyok | concat: site.irasok | sort: "date" | reverse %}
+  <section class="legujabb" aria-labelledby="legujabb-cim">
+    <h2 id="legujabb-cim">Legújabb</h2>
+    <ul class="iras-lista">
+      {%- for d in mind limit: page.legujabb %}
+      <li class="iras-sor">
+        <a href="{{ d.url | relative_url }}">{{ d.title }}</a>
+        <span class="datum">{{ d.mufaj }} · {% include datum.html d=d.date %}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="legujabb-tovabb"><a href="{{ '/tanulmanyok/' | relative_url }}">Minden tanulmány →</a> <a href="{{ '/irasok/' | relative_url }}">Minden írás →</a></p>
+  </section>
+  {%- endif %}
 </article>

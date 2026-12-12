@@ -1,10 +1,12 @@
 ---
 layout: rolam
-title: Rólam
-description: "Orosz Sándor Ádám – teológia útközben: útközben formálódó gondolatok, megfigyelések és következtetések."
+description: "Orosz Sándor Ádám teológiai tanulmányai és írásai – útközben formálódó gondolatok, megfigyelések és következtetések."
 cim: Teológia útközben
 foto: /rolam/foto.jpg
-redirect_from: /irasok/teologia-utkozben/
+legujabb: 2
+redirect_from:
+  - /rolam/
+  - /irasok/teologia-utkozben/
 ---
 
 Az ember igyekszik megérteni a világot, amelyben él. Keres valamilyen rendszert, amely segít eligazodni, értelmezni, kezelni a tapasztalatait. De közben azt is tudja: a valóság jóval összetettebb annál, mint amit beláthatna. És nemcsak bonyolult, hanem analóg is – a határok elmosódnak, a biztosnak hitt fogalmak átrendeződnek. A megértés mindig csak pillanatnyi állapot: amit most igaznak látunk, a következő lépésben már új értelmet nyerhet. Ez az út szépsége.
