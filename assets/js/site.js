@@ -1,21 +1,74 @@
-// Téma (világos / sötét) váltása. Ugyanazt a beállítást használja, mint az online olvasó.
+// A webhely kis szkriptjei: téma (világos / sötét), betűméret és keresés.
+// A téma ugyanazt a beállítást használja, mint az online olvasó; a betűméret csak a webhelyre vonatkozik.
 (function () {
   var root = document.documentElement;
-  var gomb = document.querySelector(".temavalto");
-  if (!gomb) return;
 
-  function frissit() {
+  // --- Téma ---
+  var temaGomb = document.querySelector(".temavalto");
+  function temaFrissit() {
+    if (!temaGomb) return;
     var sotet = root.getAttribute("data-theme") === "dark";
-    gomb.setAttribute("aria-label", sotet ? "Világos téma" : "Sötét téma");
-    gomb.setAttribute("aria-pressed", sotet ? "true" : "false");
+    temaGomb.setAttribute("aria-label", sotet ? "Világos téma" : "Sötét téma");
+    temaGomb.setAttribute("aria-pressed", sotet ? "true" : "false");
+  }
+  if (temaGomb) {
+    temaGomb.addEventListener("click", function () {
+      var uj = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", uj);
+      try { localStorage.setItem("readerTheme", uj); } catch (e) {}
+      temaFrissit();
+    });
+    temaFrissit();
   }
 
-  gomb.addEventListener("click", function () {
-    var uj = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", uj);
-    try { localStorage.setItem("readerTheme", uj); } catch (e) {}
-    frissit();
-  });
+  // --- Betűméret: normál → nagyobb → legnagyobb → normál ---
+  var meretek = ["1", "1.15", "1.3"], nevek = ["normál", "nagyobb", "legnagyobb"];
+  var meretGomb = document.querySelector(".betumeret");
+  function meretIndex() {
+    var m = root.style.getPropertyValue("--meret").trim() || "1";
+    var i = meretek.indexOf(m);
+    return i < 0 ? 0 : i;
+  }
+  function meretFrissit() {
+    if (meretGomb) meretGomb.setAttribute("aria-label", "Betűméret: " + nevek[meretIndex()]);
+  }
+  if (meretGomb) {
+    meretGomb.addEventListener("click", function () {
+      var uj = meretek[(meretIndex() + 1) % meretek.length];
+      if (uj === "1") root.style.removeProperty("--meret"); else root.style.setProperty("--meret", uj);
+      try { localStorage.setItem("siteFontScale", uj); } catch (e) {}
+      meretFrissit();
+    });
+    meretFrissit();
+  }
 
-  frissit();
+  // --- Keresés: a párbeszédablak minden tanulmányt és írást tartalmaz, gépelésre szűr ---
+  var ablak = document.querySelector("dialog.kereso");
+  var keresoGomb = document.querySelector(".keresogomb");
+  if (ablak && keresoGomb && typeof ablak.showModal === "function") {
+    var mezo = ablak.querySelector("input");
+    var elemek = Array.prototype.slice.call(ablak.querySelectorAll(".kereso-lista li"));
+    var nincs = ablak.querySelector(".kereso-nincs");
+    var norm = function (s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+    elemek.forEach(function (li) { li._szoveg = norm(li.getAttribute("data-szoveg") || ""); });
+    var szur = function () {
+      var szavak = norm(mezo.value.trim()).split(/\s+/).filter(Boolean), db = 0;
+      elemek.forEach(function (li) {
+        var jo = szavak.every(function (w) { return li._szoveg.indexOf(w) >= 0; });
+        li.hidden = !jo;
+        if (jo) db++;
+      });
+      nincs.hidden = db > 0;
+    };
+    mezo.addEventListener("input", szur);
+    keresoGomb.addEventListener("click", function () {
+      mezo.value = "";
+      szur();
+      ablak.showModal();
+      mezo.focus();
+    });
+    ablak.addEventListener("click", function (e) { if (e.target === ablak) ablak.close(); });
+  } else if (keresoGomb) {
+    keresoGomb.hidden = true;
+  }
 })();

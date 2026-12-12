@@ -13,8 +13,10 @@ Az oldalt a GitHub Pages építi (Jekyll), saját sablonokkal.
 | `_includes/<szoveg>.md` | A tanulmány / írás teljes szövege lábjegyzetekkel |
 | `tanulmanyok/<nev>/cover.jpg`, `irasok/<nev>/cover.jpg` | Borítókép (800 px széles JPG) |
 | `olvaso/<fajl>.html` | Az online olvasó oldala (csak egy háromsoros hivatkozás) |
-| `kategoriak/<kategoria>.html` | Kategóriaoldal (Jog, Etika, Teológia, Módszertan) |
-| `_layouts/`, `_includes/*.html`, `assets/` | Sablonok, stílus, betűtípusok |
+| `kategoriak/<tema>.html` | Témaoldal (Bibliai jog, Etika, Teológia, Módszertan); a menüben „Témák” |
+| `index.md` | Kezdőlap: idézet (`idezet`), kiemelt tanulmány (`kiemelt`: a fájl neve), a legutóbbiak száma (`legutobbi`) |
+| `rolam/index.md` | A Rólam oldal teljes szövege |
+| `_layouts/`, `_includes/*.html`, `assets/` | Sablonok, stílus, az olvasó betűtípusai |
 
 ## Új tanulmány felvétele
 
@@ -33,7 +35,8 @@ Az oldalt a GitHub Pages építi (Jekyll), saját sablonokkal.
    alcim: "Alcím"
    description: "Alcím"
    date: 2026-12-31
-   kategoriak: [Jog]
+   kategoriak: [Bibliai jog]
+   kerdes: "Egy-két kérdés, amelyre a tanulmány választ keres – a kezdőlapon ez jelenik meg."
    licenc: "CC BY-NC-SA 4.0"
    doi: 10.5281/zenodo.0000000
    szoveg: uj_tanulmany.md
@@ -43,13 +46,14 @@ Az oldalt a GitHub Pages építi (Jekyll), saját sablonokkal.
    Ide jön az összefoglaló (Markdown).
    ```
 
-A főoldal, a listák, a kategóriák, a tartalomjegyzék és a hírcsatorna (`/feed.xml`) maguktól frissülnek.
+A kezdőlap, a listák, a témák, a tartalomjegyzék és a hírcsatorna (`/feed.xml`) maguktól frissülnek.
 
 További mezők:
 - `atdolgozas: true` – a PDF-gomb helyett „átdolgozás alatt” jelzés.
 - `borito_fekvo: true` – fekvő borítókép.
+- `kep_fekvo: /tanulmanyok/<nev>/fekvo.jpg` – széles kép a kezdőlapra, amikor ez a legfrissebb tanulmány (kb. 860×395 px). Ha nincs, a borító jelenik meg.
 
-Új kategóriához másold le az egyik `kategoriak/*.html` fájlt, és írd át benne a nevet, a sorrendet és a címet.
+Új témához másold le az egyik `kategoriak/*.html` fájlt, és írd át benne a nevet, a sorrendet és a címet.
 
 ## Új írás felvétele
 

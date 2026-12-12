@@ -11,33 +11,48 @@
           t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         document.documentElement.setAttribute("data-theme", t);
+        var m = localStorage.getItem("siteFontScale");
+        if (m === "1.15" || m === "1.3") document.documentElement.style.setProperty("--meret", m);
       } catch (e) {}
     })();
   </script>
   {% seo %}
-  <link rel="preload" href="{{ '/assets/fonts/newsreader-normal-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/oldal.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }} – új tanulmányok és írások" href="{{ '/feed.xml' | relative_url }}">
   <meta name="theme-color" content="#F6F2EA">
+  <link rel="icon" href="{{ '/assets/img/emblema.svg' | relative_url }}" type="image/svg+xml">
 </head>
 <body>
   <a class="ugras" href="#tartalom">Ugrás a tartalomhoz</a>
 
+  <svg class="terkep" viewBox="0 0 500 510" aria-hidden="true" focusable="false">
+    {%- for i in (0..18) %}{% assign k = i | minus: 2 %}
+    <path d="M10 -80 C110 170 150 55 245 112 S380 95 412 198 S558 242 465 355 Q439 410 566 439" transform="translate({{ k | times: 14 }} {{ k | times: -11 }})"/>
+    {%- endfor %}
+  </svg>
+
   <header class="fejlec">
     <div class="keret fejlec-belso">
       <a class="marka" href="{{ '/' | relative_url }}">
+        {% include emblema.svg %}
         <span class="marka-nev">{{ site.title }}</span>
-        <span class="marka-motto">{{ site.tagline }}</span>
       </a>
       <nav class="fomenu" aria-label="Főmenü">
         <a href="{{ '/tanulmanyok/' | relative_url }}"{% if page.url contains '/tanulmanyok/' %} aria-current="page"{% endif %}>Tanulmányok</a>
         <a href="{{ '/irasok/' | relative_url }}"{% if page.url contains '/irasok/' %} aria-current="page"{% endif %}>Írások</a>
-        <a href="{{ '/kategoriak/' | relative_url }}"{% if page.url contains '/kategoriak/' %} aria-current="page"{% endif %}>Kategóriák</a>
-        <button class="temavalto" type="button" aria-label="Sötét téma" title="Sötét / világos téma">
-          <svg class="ikon-hold" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="ikon-nap" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
+        <a href="{{ '/kategoriak/' | relative_url }}"{% if page.url contains '/kategoriak/' %} aria-current="page"{% endif %}>Témák</a>
+        <a href="{{ '/rolam/' | relative_url }}"{% if page.url contains '/rolam/' %} aria-current="page"{% endif %}>Rólam</a>
       </nav>
+      <div class="vezerlok">
+        <button class="ikongomb keresogomb" type="button" aria-label="Keresés" title="Keresés" aria-haspopup="dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg>
+        </button>
+        <button class="ikongomb temavalto" type="button" aria-label="Sötét téma" title="Sötét / világos téma">
+          <svg class="ikon-hold" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 1a11 11 0 1 0 10 16A12 12 0 0 1 13 1"/></svg>
+          <svg class="ikon-nap" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="ikongomb betumeret" type="button" aria-label="Betűméret: normál" title="Betűméret váltása">Aa</button>
+      </div>
     </div>
   </header>
 
@@ -51,6 +66,20 @@
       <p>A PDF dokumentumok a <a href="https://www.princexml.com/">PrinceXML</a> segítségével készültek. Az oldalt a <a href="https://pages.github.com">GitHub Pages</a> szolgáltatja.</p>
     </div>
   </footer>
+  {%- assign kereses_mind = site.tanulmanyok | concat: site.irasok | sort: "date" | reverse %}
+  <dialog class="kereso" aria-label="Keresés">
+    <form method="dialog" class="kereso-fej">
+      <label for="kereso-mezo">Keresés a tanulmányok és írások között</label>
+      <button class="ikongomb" aria-label="Bezárás">×</button>
+    </form>
+    <input id="kereso-mezo" type="search" placeholder="Cím, téma vagy kérdés…" autocomplete="off">
+    <ul class="kereso-lista">
+      {%- for d in kereses_mind %}
+      <li data-szoveg="{{ d.title }} {{ d.alcim }} {{ d.description }} {{ d.kerdes }} {{ d.kategoriak | join: ' ' }} {{ d.mufaj }}"><a href="{{ d.url | relative_url }}">{{ d.title }}</a> <span>{{ d.mufaj }}{% if d.kategoriak %} · {{ d.kategoriak | join: ", " }}{% endif %}</span></li>
+      {%- endfor %}
+    </ul>
+    <p class="kereso-nincs" hidden>Nincs találat.</p>
+  </dialog>
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </body>
 </html>

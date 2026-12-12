@@ -2,13 +2,13 @@
 layout: alap
 ---
 {%- assign lista = site.tanulmanyok | where_exp: "d", "d.kategoriak contains page.kategoria" | sort: "date" | reverse -%}
-<nav class="morzsa" aria-label="Morzsamenü"><a href="{{ '/kategoriak/' | relative_url }}">Kategóriák</a></nav>
+<nav class="morzsa" aria-label="Morzsamenü"><a href="{{ '/kategoriak/' | relative_url }}">Témák</a></nav>
 <section class="oldalfej">
   <h1>{{ page.kategoria }}</h1>
   {%- if page.leiras %}
   <p>{{ page.leiras }}</p>
   {%- endif %}
-  <p class="megjegyzes">{{ lista.size }} tanulmány ebben a kategóriában.</p>
+  <p class="megjegyzes">{{ lista.size }} tanulmány ebben a témában.</p>
 </section>
 
 {% include kategoriak-sav.html %}

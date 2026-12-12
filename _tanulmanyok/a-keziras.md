@@ -3,7 +3,7 @@ title: "A kézírás"
 alcim: "Az emberiség ontológiai vádirata"
 description: "Az emberiség ontológiai vádirata"
 date: 2026-03-14
-kategoriak: [Jog]
+kategoriak: [Bibliai jog]
 licenc: "CC BY-NC-SA 4.0"
 doi: 10.5281/zenodo.19025003
 szoveg: a_keziras.md

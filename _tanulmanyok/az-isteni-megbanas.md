@@ -2,6 +2,8 @@
 title: "Az isteni megbánás"
 alcim: "A változhatatlan hűség megnyilvánulása"
 description: "A változhatatlan hűség megnyilvánulása"
+kerdes: "Megbánhat-e valamit a változhatatlan Isten? Mit árulnak el Isten hűségéről azok a bibliai történetek, amelyekben megbán valamit?"
+kep_fekvo: /tanulmanyok/az-isteni-megbanas/fekvo.jpg
 date: 2026-07-05
 kategoriak: [Teológia]
 licenc: "CC BY-NC-SA 4.0"

@@ -1,11 +1,11 @@
 ---
-title: Kategóriák
-description: "Orosz Sándor Ádám tanulmányai kategóriák szerint"
+title: Témák
+description: "Orosz Sándor Ádám tanulmányai témák szerint"
 ---
 {%- assign kat_oldalak = site.pages | where: "layout", "kategoria" | sort: "sorrend" -%}
 <section class="oldalfej">
-  <h1>Kategóriák</h1>
-  <p>A tanulmányok szakterület szerint. Egy tanulmány több kategóriába is tartozhat.</p>
+  <h1>Témák</h1>
+  <p>A tanulmányok szakterület szerint. Egy tanulmány több témához is tartozhat.</p>
 </section>
 
 {%- for kp in kat_oldalak %}

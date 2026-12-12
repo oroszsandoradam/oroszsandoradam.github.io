@@ -3,7 +3,7 @@ title: "Ábrahám kebele"
 alcim: "Az ószövetségi hívők üdv–státusza a bűn–halál rendjén belül"
 description: "Az ószövetségi hívők üdv–státusza a bűn–halál rendjén belül"
 date: 2026-03-22
-kategoriak: [Jog]
+kategoriak: [Bibliai jog]
 licenc: "CC BY-NC-SA 4.0"
 doi: 10.5281/zenodo.19154727
 szoveg: abraham_kebele.md

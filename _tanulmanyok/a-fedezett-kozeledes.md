@@ -2,8 +2,9 @@
 title: "A fedezett közeledés"
 alcim: "Előtanulmány a vér szerepeinek újszövetségi teológiájához"
 description: "Előtanulmány a vér szerepeinek újszövetségi teológiájához"
+kerdes: "Hogyan közeledhet a bűnös ember a szent Istenhez? Mi a vér szerepe ebben a közeledésben, és miért vihetett a szegény ember lisztet vétekáldozatul?"
 date: 2026-06-07
-kategoriak: [Jog]
+kategoriak: [Bibliai jog]
 licenc: "CC BY-NC-SA 4.0"
 doi: 10.5281/zenodo.20579180
 szoveg: a_fedezett_kozeledes.md

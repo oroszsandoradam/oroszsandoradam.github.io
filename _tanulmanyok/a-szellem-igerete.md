@@ -2,8 +2,9 @@
 title: "A Szellem ígérete"
 alcim: "Ábrahám áldása, a Törvény átka és a Mag halála"
 description: "Ábrahám áldása, a Törvény átka és a Mag halála"
+kerdes: "Hogyan kapcsolja össze Pál Ábrahám áldását, a Törvény átkát és Krisztus halálát a galatákhoz írt levélben?"
 date: 2026-06-03
-kategoriak: [Jog]
+kategoriak: [Bibliai jog]
 licenc: "CC BY-NC-SA 4.0"
 doi: 10.5281/zenodo.20533162
 szoveg: a_szellem_igerete.md

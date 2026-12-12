@@ -3,7 +3,7 @@ title: "Szintjelző"
 alcim: "A bűn kétszintű modelljének nyelvészeti validációja Pál apostol teológiájában"
 description: "A bűn kétszintű modelljének nyelvészeti validációja Pál apostol teológiájában"
 date: 2026-03-14
-kategoriak: [Jog, Módszertan]
+kategoriak: [Bibliai jog, Módszertan]
 licenc: "CC BY-NC-SA 4.0"
 doi: 10.5281/zenodo.19025429
 szoveg: szintjelzo.md

@@ -1,0 +1,73 @@
+---
+layout: alap
+---
+{%- comment -%}
+  Kezdőlap: balra a legutóbbi tanulmányok idővonalon (a legfrissebb nagy képpel),
+  jobbra idézet, kiemelt tanulmány, témák és írások. Telefonon egymás alatt.
+{%- endcomment -%}
+{%- assign tanulmanyok = site.tanulmanyok | sort: "date" | reverse -%}
+{%- assign irasok = site.irasok | sort: "date" | reverse -%}
+{%- assign kat_oldalak = site.pages | where: "layout", "kategoria" | sort: "sorrend" -%}
+<h1 class="rejtett">{{ site.title }} – {{ site.author }}</h1>
+<div class="kezdo">
+  <section class="ut" aria-label="Legutóbbi tanulmányok">
+    {%- for d in tanulmanyok limit: page.legutobbi %}
+    {%- assign elso = forloop.first %}
+    <article class="ut-elem{% if elso %} kiemelt{% endif %}">
+      <h2><a href="{{ d.url | relative_url }}">{{ d.title }}</a></h2>
+      <div class="ut-meta">
+        <time datetime="{{ d.date | date: '%Y-%m-%d' }}">{% include datum.html d=d.date %}</time>
+        <span>{% for k in d.kategoriak %}{% include kategoria-link.html k=k %}{% unless forloop.last %} · {% endunless %}{% endfor %} · {{ d.mufaj }}</span>
+      </div>
+      {%- if elso %}
+        {%- if d.kep_fekvo %}
+      <a class="ut-hero" href="{{ d.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ d.kep_fekvo | relative_url }}" alt="" width="858" height="394"></a>
+        {%- elsif d.borito %}
+      <a class="ut-borito" href="{{ d.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ d.borito | relative_url }}" alt=""></a>
+        {%- endif %}
+      {%- endif %}
+      <p class="ut-kivonat">{{ d.kerdes | default: d.description }}</p>
+      <a class="tovabb" href="{{ d.url | relative_url }}" aria-label="Tovább olvasom: {{ d.title }}">Tovább olvasom →</a>
+    </article>
+    {%- endfor %}
+    <p class="ut-mind"><a class="tovabb" href="{{ '/tanulmanyok/' | relative_url }}">Minden tanulmány →</a></p>
+  </section>
+
+  <aside class="kezdo-oldal">
+    <div class="kezdo-blokk">
+      <blockquote class="idezet">{{ page.idezet }}</blockquote>
+      <strong class="idezet-szerzo">{{ site.author }}</strong>
+      <a class="tovabb" href="{{ '/rolam/' | relative_url }}">Bővebben rólam →</a>
+    </div>
+
+    {%- assign k = site.tanulmanyok | where: "slug", page.kiemelt | first %}
+    {%- if k %}
+    <div class="kezdo-blokk">
+      <h2 class="kis-cim">Kiemelt tanulmány</h2>
+      <a class="kiemelt-konyv" href="{{ k.url | relative_url }}">
+        {%- if k.borito %}<img src="{{ k.borito | relative_url }}" alt="" loading="lazy">{% endif %}
+        <span>{{ k.title }}</span>
+      </a>
+    </div>
+    {%- endif %}
+
+    <div class="kezdo-blokk">
+      <h2 class="kis-cim">Témák</h2>
+      <p class="temak">
+        {%- for kp in kat_oldalak %}
+        {%- assign db = site.tanulmanyok | where_exp: "d", "d.kategoriak contains kp.kategoria" | size %}
+        {%- if db > 0 %}{% unless forloop.first %}<span aria-hidden="true"> · </span>{% endunless %}<a href="{{ kp.url | relative_url }}">{{ kp.kategoria }}</a>{% endif %}
+        {%- endfor %}
+      </p>
+    </div>
+
+    <div class="kezdo-blokk utolso">
+      <h2 class="kis-cim">Írások</h2>
+      <ul class="kezdo-irasok">
+        {%- for d in irasok %}
+        <li><a href="{{ d.url | relative_url }}">{{ d.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </aside>
+</div>
