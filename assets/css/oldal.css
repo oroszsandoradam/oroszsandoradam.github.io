@@ -297,7 +297,8 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
 .kezdo-blokk.utolso, .temak-blokk { border-bottom: 0; }
 .temak-blokk { padding-bottom: 0; }
 .idezet { margin: 0; font-size: 1.21em; font-style: italic; line-height: 1.17; letter-spacing: -0.02em; }
-.idezet::before { content: "\201C"; display: block; height: .54em; color: var(--accent); font: normal 700 2.4em/.88 var(--sans); }
+.idezet::before { content: "\201E"; } /* magyar idézőjelek: „…” */
+.idezet::after { content: "\201D"; }
 .idezet-szerzo { display: block; margin: .56em 0 .23em; }
 .kis-cim { margin: 0 0 .65em; line-height: normal; font-family: var(--sans); font-size: .875rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
 .kiemelt-konyv { display: block; text-decoration: none; text-align: center; }
