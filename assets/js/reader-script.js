@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // A kezelőfelület látható állapotban indul. Első alkalommal (amíg ki nem kapcsolják)
-  // egy súgóablak elmagyarázza, hogy a szövegre koppintva jelenik meg vagy tűnik el.
+  // egy súgóablak elmagyarázza, hogy a szövegre kattintva jelenik meg vagy tűnik el.
   // Az „Értem” (vagy az Esc) bezárja az ablakot, és elrejti a kezelőfelületet.
   const help = document.getElementById("help");
   showControls(true);
