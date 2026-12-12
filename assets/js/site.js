@@ -14,6 +14,29 @@
     mobil.addEventListener("change", temavalasztoFrissit);
   }
 
+  // A tanulmány teljes szövege csukott blokkban van. Ha egy link a blokkon belüli helyre mutat
+  // (fejezet, lábjegyzet), a blokk lenyílik, és a cél látható lesz. Nyomtatáskor is lenyílik.
+  var teljes = document.querySelector("details.teljes-szoveg");
+  if (teljes) {
+    var nyisCelhoz = function () {
+      var cel = null;
+      try { cel = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+      var belul = cel && cel !== teljes && teljes.contains(cel);
+      if (belul && !teljes.open) {
+        teljes.open = true;
+        cel.scrollIntoView();
+      }
+      return belul;
+    };
+    // Betöltéskor csukva indul (a böngésző frissítéskor visszaállíthatná a lenyitott állapotot),
+    // kivéve, ha a cím a szöveg egy helyére mutat.
+    if (!nyisCelhoz()) teljes.open = false;
+    window.addEventListener("hashchange", nyisCelhoz);
+    var nyomtatasElott = false;
+    window.addEventListener("beforeprint", function () { nyomtatasElott = !teljes.open; teljes.open = true; });
+    window.addEventListener("afterprint", function () { if (nyomtatasElott) teljes.open = false; });
+  }
+
   // --- Téma ---
   var temaGomb = document.querySelector(".temavalto");
   function temaFrissit() {

@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     bar.addEventListener("focusin", () => showControls(true));
   }
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || note.open) return;
+    if (event.key !== "Escape" || note.open || (help && help.open)) return;
     if (!toc.inert) {
       openToc(false);
       toggle.focus();
@@ -64,13 +64,22 @@ document.addEventListener("DOMContentLoaded", () => {
     showControls(!header.classList.contains("is-visible"));
   });
 
-  if (!location.hash && !read("readerControlsSeen")) {
-    showControls(true);
-    save("readerControlsSeen", "1");
-    const timer = setTimeout(() => showControls(false), 3000);
-    for (const type of ["pointerdown", "keydown", "focusin", "click"]) {
-      document.addEventListener(type, () => clearTimeout(timer), { once: true, capture: true });
-    }
+  // A kezelőfelület látható állapotban indul. Első alkalommal (amíg ki nem kapcsolják)
+  // egy súgóablak elmagyarázza, hogy a szövegre koppintva jelenik meg vagy tűnik el.
+  // Az „Értem” (vagy az Esc) bezárja az ablakot, és elrejti a kezelőfelületet.
+  const help = document.getElementById("help");
+  showControls(true);
+  if (help && help.showModal && read("readerHelpHidden") !== "1") {
+    const finishHelp = () => {
+      if (document.getElementById("help-hide").checked) save("readerHelpHidden", "1");
+      showControls(false);
+    };
+    document.getElementById("help-ok").addEventListener("click", () => {
+      finishHelp();
+      help.close();
+    });
+    help.addEventListener("cancel", finishHelp);
+    help.showModal();
   }
 
   function applyTheme(theme) {

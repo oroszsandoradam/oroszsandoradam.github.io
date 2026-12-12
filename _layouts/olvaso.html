@@ -45,6 +45,14 @@
       <div id="note-text"></div>
       <a id="note-link">Ugrás a lábjegyzethez</a>
     </dialog>
+    <dialog id="help" aria-labelledby="help-title">
+      <h2 id="help-title">Így használd az olvasót</h2>
+      <p>A szövegre koppintva megjelenik vagy eltűnik a kezelőfelület.</p>
+      <div class="help-footer">
+        <label><input type="checkbox" id="help-hide"> Ne jelenjen meg többet</label>
+        <button type="button" id="help-ok" autofocus>Értem</button>
+      </div>
+    </dialog>
     <script src="{{ '/assets/js/reader-script.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   </body>
 </html>

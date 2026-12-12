@@ -30,6 +30,14 @@ layout: alap
 </section>
 {%- endif %}
 
+{%- comment -%}
+  A teljes szöveg az oldalon csukott blokkban van (a keresők így is látják);
+  az olvasásra az online olvasót ajánljuk. Fejezetre mutató link érkezésekor a site.js lenyitja.
+{%- endcomment -%}
+{%- assign perc = nyers | number_of_words | divided_by: 200 -%}
+{%- if perc < 1 %}{% assign perc = 1 %}{% endif %}
+<details class="teljes-szoveg" id="teljes-szoveg">
+  <summary>Teljes szöveg ezen az oldalon <span class="ts-ido">kb. {{ perc }} perc</span></summary>
 <div class="olvasas">
   {%- assign reszek = szoveg_html | split: '<h1 id="' -%}
   {%- if reszek.size > 1 %}
@@ -51,5 +59,9 @@ layout: alap
     {% include cimsorok.html html=szoveg_html %}
   </article>
 </div>
+</details>
+{%- if page.olvaso %}
+<p class="olvaso-ajanlo">Hosszabb olvasáshoz az <a href="{{ page.olvaso | relative_url }}">online olvasót</a> ajánlom.</p>
+{%- endif %}
 
 <p class="vissza"><a href="{{ '/tanulmanyok/' | relative_url }}">← Vissza a tanulmányokhoz</a></p>

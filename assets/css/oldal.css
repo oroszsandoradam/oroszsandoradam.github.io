@@ -215,7 +215,22 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
 .osszefoglalo p { font-size: 1.0625rem; line-height: 1.7; }
 .osszefoglalo blockquote { margin: 24px 0; padding-left: 20px; border-left: 3px solid var(--accent); font-style: italic; }
 
-.olvasas { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 56px; padding-top: 48px; }
+/* A teljes szöveg csukott blokkban; az olvasásra az online olvasót ajánljuk. */
+.teljes-szoveg { margin-top: 40px; border-top: 1px solid var(--line); }
+.teljes-szoveg > summary {
+  position: relative; display: block; min-height: 44px; padding: 18px 0 6px 1.25em;
+  list-style: none; cursor: pointer; font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; color: var(--accent);
+}
+.teljes-szoveg > summary::-webkit-details-marker { display: none; }
+.teljes-szoveg > summary::before { content: "▸"; position: absolute; left: 0; transition: transform .2s; }
+.teljes-szoveg[open] > summary::before { transform: rotate(90deg); }
+.teljes-szoveg > summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ts-ido { font-weight: 400; color: var(--muted); }
+.ts-ido::before { content: " · "; }
+.olvaso-ajanlo { margin: 0; padding-left: 1.328rem; font-family: var(--sans); font-size: .9375rem; color: var(--muted); }
+.olvaso-ajanlo a { color: var(--accent); }
+.teljes-szoveg[open] + .olvaso-ajanlo { display: none; }
+.olvasas { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 56px; padding-top: 32px; }
 .tartalom-doboz {
   flex: 1 1 260px; min-width: 0; max-width: 340px; padding: 22px 26px;
   border-radius: 16px; background: var(--card); border: 1px solid var(--line); font-family: var(--sans);
@@ -362,6 +377,8 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
   .nyito-kep, .nyito-kep.fekvo { flex: 0 0 auto; width: auto; max-width: 62%; max-height: 300px; }
   .adatok { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
   .adatok > div:last-child { grid-column: 1 / -1; }
+  .ts-ido { display: block; font-size: .9375rem; }
+  .ts-ido::before { content: none; }
   .tartalom-doboz { padding: 6px 20px; }
   .tartalom-doboz summary { padding: 12px 0; }
   .tartalom-doboz li a { padding: 11px 0; }
@@ -443,6 +460,6 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
 }
 
 @media print {
-  .terkep, .kereso, .fejlec, .lablec, .tartalom-doboz, .gombok, .vissza, .morzsa, .ugras { display: none; }
+  .terkep, .kereso, .fejlec, .lablec, .tartalom-doboz, .gombok, .vissza, .morzsa, .ugras, .olvaso-ajanlo, .teljes-szoveg > summary { display: none; }
   body { background: #fff; color: #000; }
 }

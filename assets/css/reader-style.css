@@ -574,6 +574,32 @@ a:focus {
 #note::backdrop { background: rgb(20 18 15 / 55%); }
 html:has(#note[open]) { overflow: hidden; }
 
+/* Súgóablak az első megnyitáskor */
+#help {
+  width: min(26rem, 90vw);
+  padding: 22px 22px 18px;
+  background: var(--szin-hatter);
+  color: var(--szin-szoveg);
+  border: 1px solid var(--szin-panel-keret);
+  border-radius: 14px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+#help::backdrop { background: rgb(20 18 15 / 45%); }
+#help h2 { margin: 0 0 8px; font-size: 1.125rem; }
+#help p { margin: 0 0 18px; }
+.help-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+.help-footer label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-size: .9375rem; }
+.help-footer input { width: 20px; height: 20px; margin: 0; accent-color: var(--szin-link); }
+#help-ok {
+  margin-left: auto;
+  min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--szin-gomb-aktiv-hatter); color: var(--szin-gomb-aktiv-szoveg);
+  font: inherit; font-weight: 600;
+}
+#help-ok:hover { filter: brightness(1.08); }
+
 .note-header {
   position: sticky;
   top: 0;
