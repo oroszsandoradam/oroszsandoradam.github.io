@@ -1,8 +1,6 @@
 ---
 layout: alap
 ---
-{%- capture nyers -%}{% include {{ page.szoveg }} %}{%- endcapture -%}
-{%- assign szoveg_html = nyers | markdownify -%}
 {%- assign osszefoglalo = content | strip -%}
 <nav class="morzsa" aria-label="Morzsamenü">
   <a href="{{ '/tanulmanyok/' | relative_url }}">Tanulmányok</a>
@@ -30,7 +28,11 @@ layout: alap
 </section>
 {%- endif %}
 
+{%- if page.elerheto %}
+{%- capture nyers -%}{% include {{ page.szoveg }} %}{%- endcapture -%}
+{%- assign szoveg_html = nyers | markdownify -%}
 {%- comment -%}
+  Korlátozott műnél (elerheto: false) csak az adatlap és az összefoglaló látszik.
   A teljes szöveg az oldalon csukott blokkban van (a keresők így is látják);
   az olvasásra az online olvasót ajánljuk. Fejezetre mutató link érkezésekor a site.js lenyitja.
 {%- endcomment -%}
@@ -62,6 +64,7 @@ layout: alap
 </details>
 {%- if page.olvaso %}
 <p class="olvaso-ajanlo">Kényelmesebb olvasáshoz az <a href="{{ page.olvaso | relative_url }}">online olvasót</a> ajánlom.</p>
+{%- endif %}
 {%- endif %}
 
 <p class="vissza"><a href="{{ '/tanulmanyok/' | relative_url }}">← Vissza a tanulmányokhoz</a></p>

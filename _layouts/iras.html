@@ -17,7 +17,18 @@ layout: alap
   </div>
   {%- endif %}
 
-  {%- if page.szoveg %}
+  {%- unless page.elerheto %}
+    {%- comment -%} Korlátozott mű: csak a bevezető (ha van) és a megjegyzés. {%- endcomment -%}
+    {%- if page.szoveg %}
+      {%- assign bevezeto = content | strip -%}
+      {%- if bevezeto != "" %}
+  <div class="bevezeto">{{ content }}</div>
+      {%- endif %}
+    {%- endif %}
+    {%- unless page.doi %}
+  <p class="megjegyzes">A teljes szöveg feltöltése folyamatban.</p>
+    {%- endunless %}
+  {%- elsif page.szoveg %}
     {%- capture nyers -%}{% include {{ page.szoveg }} %}{%- endcapture -%}
     {%- assign bevezeto = content | strip -%}
     {%- if bevezeto != "" %}
@@ -31,7 +42,7 @@ layout: alap
   <div class="szoveg">
     {% include cimsorok.html html=content %}
   </div>
-  {%- endif %}
+  {%- endunless %}
 </article>
 
 <p class="vissza keskeny"><a href="{{ '/irasok/' | relative_url }}">← Vissza az írásokhoz</a></p>
