@@ -20,7 +20,8 @@ description: "Észrevétel vagy kérdés Orosz Sándor Ádám tanulmányaihoz é
     <p class="urlap-mu" hidden>Mű: <strong></strong></p>
 
     <label for="v-uzenet">Üzenet</label>
-    <textarea id="v-uzenet" name="Üzenet" rows="8" required></textarea>
+    <textarea id="v-uzenet" name="Üzenet" rows="8" maxlength="10000" required aria-describedby="v-szamlalo"></textarea>
+    <p class="urlap-szamlalo" id="v-szamlalo" aria-live="polite" hidden></p>
 
     <label for="v-nev">Név <span>(nem kötelező)</span></label>
     <input id="v-nev" name="Név" type="text" autocomplete="name">

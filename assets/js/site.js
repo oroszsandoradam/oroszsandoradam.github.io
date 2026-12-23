@@ -92,6 +92,20 @@
         }
       }
     } catch (e) {}
+    // Az üzenet legfeljebb 10 000 karakter; a számláló a határ közelében (8 000-től) jelenik meg.
+    var uzenet = urlap.querySelector("#v-uzenet");
+    var szamlalo = urlap.querySelector(".urlap-szamlalo");
+    if (uzenet && szamlalo) {
+      var hatar = parseInt(uzenet.getAttribute("maxlength"), 10) || 10000;
+      var szamol = function () {
+        var n = uzenet.value.length;
+        szamlalo.hidden = n < hatar * 0.8;
+        szamlalo.textContent = n.toLocaleString("hu-HU") + " / " + hatar.toLocaleString("hu-HU") + " karakter";
+        szamlalo.classList.toggle("tele", n >= hatar);
+      };
+      uzenet.addEventListener("input", szamol);
+      szamol();
+    }
     var allapot = urlap.querySelector(".urlap-allapot");
     var gomb = urlap.querySelector("button[type=submit]");
     if (window.fetch && window.FormData) {

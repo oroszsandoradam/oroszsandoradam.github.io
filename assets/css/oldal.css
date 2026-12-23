@@ -149,6 +149,9 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
 .urlap input:focus-visible, .urlap textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .urlap .gomb { align-self: flex-start; margin-top: 20px; cursor: pointer; }
 .urlap .gomb[disabled] { opacity: .6; cursor: default; }
+.urlap-szamlalo { margin: 2px 0 0; align-self: flex-end; font-family: var(--sans); font-size: .8125rem; color: var(--muted); }
+.urlap-szamlalo.tele { color: #A33A2A; }
+[data-theme="dark"] .urlap-szamlalo.tele { color: #F0A08F; }
 .urlap-allapot { margin: 8px 0 0; font-family: var(--sans); font-size: .9375rem; }
 .urlap-allapot.hiba { color: #A33A2A; }
 [data-theme="dark"] .urlap-allapot.hiba { color: #F0A08F; }
