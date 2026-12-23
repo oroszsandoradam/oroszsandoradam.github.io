@@ -19,4 +19,7 @@ layout: alap
   <div class="szoveg">
     {{ content }}
   </div>
+  {%- if site.visszajelzes %}
+  <p class="visszajelzes-link">Észrevételed, kérdésed van? <a href="{{ '/visszajelzes/' | relative_url }}">Írj nekem →</a></p>
+  {%- endif %}
 </article>

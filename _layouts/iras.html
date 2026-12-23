@@ -45,4 +45,4 @@ layout: alap
   {%- endunless %}
 </article>
 
-<p class="vissza keskeny"><a href="{{ '/irasok/' | relative_url }}">← Vissza az írásokhoz</a></p>
+<p class="vissza keskeny"><a href="{{ '/irasok/' | relative_url }}">← Vissza az írásokhoz</a>{% if site.visszajelzes %}<a class="eszrevetel" href="{{ '/visszajelzes/' | relative_url }}?mu={{ page.title | url_encode }}">Észrevétel ehhez a műhöz →</a>{% endif %}</p>

@@ -1,0 +1,41 @@
+---
+title: Visszajelzés
+description: "Észrevétel vagy kérdés Orosz Sándor Ádám tanulmányaihoz és írásaihoz"
+---
+{%- comment -%}
+  Privát visszajelzés: az üzenetet a Formspree továbbítja e-mailben (cím: _config.yml, visszajelzes).
+  A mű oldaláról érkezve a „Mű” mező ki van töltve (?mu=…). Az üzenetek nyilvánosan nem jelennek meg.
+{%- endcomment -%}
+<article class="visszajelzes">
+  <h1>Visszajelzés</h1>
+  <p class="visszajelzes-bevezeto">Észrevételed, kérdésed van egy írással kapcsolatban? Írd meg nekem. Az üzenetedet csak én látom, nyilvánosan nem jelenik meg.</p>
+
+  {%- if site.visszajelzes %}
+  <form class="urlap" action="{{ site.visszajelzes }}" method="POST" accept-charset="UTF-8">
+    <input type="hidden" name="_subject" value="Visszajelzés – {{ site.title }}">
+    <label class="csapda" aria-hidden="true">Ezt a mezőt hagyd üresen <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+
+    <label for="v-mu">Mű <span>(nem kötelező)</span></label>
+    <input id="v-mu" name="Mű" type="text" list="v-muvek" autocomplete="off">
+    <datalist id="v-muvek">
+      {%- assign mind = site.tanulmanyok | concat: site.irasok | sort: "title" %}
+      {%- for d in mind %}<option value="{{ d.title | escape }}">{% endfor %}
+    </datalist>
+
+    <label for="v-uzenet">Üzenet</label>
+    <textarea id="v-uzenet" name="Üzenet" rows="8" required></textarea>
+
+    <label for="v-nev">Név <span>(nem kötelező)</span></label>
+    <input id="v-nev" name="Név" type="text" autocomplete="name">
+
+    <label for="v-email">E-mail <span>(nem kötelező, csak ha választ kérsz)</span></label>
+    <input id="v-email" name="email" type="email" autocomplete="email">
+
+    <button class="gomb fo" type="submit">Küldés</button>
+    <p class="urlap-allapot" role="status" aria-live="polite"></p>
+  </form>
+  <p class="megjegyzes">A nevet és az e-mail-címet nem kötelező megadni, és csak a válaszadáshoz használom. Az üzenet továbbítását a Formspree szolgáltatás végzi.</p>
+  {%- else %}
+  <p class="megjegyzes">Az űrlap hamarosan elérhető.</p>
+  {%- endif %}
+</article>

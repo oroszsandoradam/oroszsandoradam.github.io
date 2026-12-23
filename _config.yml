@@ -5,6 +5,9 @@ url: "https://oroszsandoradam.github.io"
 author: "Orosz Sándor Ádám"
 lang: hu-HU
 
+# Visszajelzési űrlap (Formspree). Amíg üres, az űrlap és a rá mutató linkek nem jelennek meg.
+visszajelzes: https://formspree.io/f/xaejlplq
+
 markdown: kramdown
 kramdown:
   input: GFM

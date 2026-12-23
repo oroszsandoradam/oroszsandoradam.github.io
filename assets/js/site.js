@@ -76,6 +76,43 @@
     meretFrissit();
   }
 
+  // --- Visszajelzés: a mű címe a címből (?mu=…), küldés az oldalon maradva ---
+  var urlap = document.querySelector("form.urlap");
+  if (urlap) {
+    var muMezo = urlap.querySelector("#v-mu");
+    try {
+      var mu = new URLSearchParams(location.search).get("mu");
+      if (mu && muMezo) muMezo.value = mu;
+    } catch (e) {}
+    var allapot = urlap.querySelector(".urlap-allapot");
+    var gomb = urlap.querySelector("button[type=submit]");
+    if (window.fetch && window.FormData) {
+      urlap.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var adat = new FormData(urlap);
+        var targy = urlap.querySelector("input[name=_subject]");
+        if (targy && muMezo && muMezo.value) adat.set("_subject", "Visszajelzés: " + muMezo.value);
+        gomb.disabled = true;
+        allapot.className = "urlap-allapot";
+        allapot.textContent = "Küldés…";
+        fetch(urlap.action, { method: "POST", body: adat, headers: { Accept: "application/json" } })
+          .then(function (v) {
+            if (!v.ok) throw new Error(v.status);
+            var koszonet = document.createElement("p");
+            koszonet.className = "visszajelzes-koszonet";
+            koszonet.setAttribute("role", "status");
+            koszonet.textContent = "Köszönöm, megkaptam az üzenetedet.";
+            urlap.replaceWith(koszonet);
+          })
+          .catch(function () {
+            gomb.disabled = false;
+            allapot.className = "urlap-allapot hiba";
+            allapot.textContent = "Az üzenetet most nem sikerült elküldeni. Kérlek, próbáld újra később.";
+          });
+      });
+    }
+  }
+
   // --- Keresés: a párbeszédablak minden tanulmányt és írást tartalmaz, gépelésre szűr ---
   var ablak = document.querySelector("dialog.kereso");
   var keresoGomb = document.querySelector(".keresogomb");

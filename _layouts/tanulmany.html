@@ -67,4 +67,4 @@ layout: alap
 {%- endif %}
 {%- endif %}
 
-<p class="vissza"><a href="{{ '/tanulmanyok/' | relative_url }}">← Vissza a tanulmányokhoz</a></p>
+<p class="vissza"><a href="{{ '/tanulmanyok/' | relative_url }}">← Vissza a tanulmányokhoz</a>{% if site.visszajelzes %}<a class="eszrevetel" href="{{ '/visszajelzes/' | relative_url }}?mu={{ page.title | url_encode }}">Észrevétel ehhez a műhöz →</a>{% endif %}</p>
