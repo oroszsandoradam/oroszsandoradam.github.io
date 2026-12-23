@@ -7,6 +7,7 @@ kategoriak: [Etika]
 licenc: "CC BY 4.0"
 doi: 10.5281/zenodo.15546416
 szoveg: jeruzsalemi_dontes.md
+elonezet: true
 olvaso: /olvaso/jeruzsalemi_dontes_olvaso.html
 borito: /tanulmanyok/jeruzsalemi-dontes/cover.jpg
 ---

@@ -1,5 +1,6 @@
 {%- assign doc = site.tanulmanyok | concat: site.irasok | where: "olvaso", page.url | first -%}
-{%- unless doc.elerheto -%}
+{%- comment -%} Az olvasó elérhető műnél (elerheto) vagy rejtett előnézetként (elonezet) készül el. {%- endcomment -%}
+{%- unless doc.elerheto or doc.elonezet -%}
 <!doctype html>
 <html lang="hu">
   <head>
@@ -21,6 +22,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{ doc.title }} – Online olvasó</title>
     <link rel="canonical" href="{{ doc.url | absolute_url }}" />
+    {%- unless doc.elerheto %}
+    <meta name="robots" content="noindex, nofollow" />
+    {%- endunless %}
     {% include megosztas.html adat=doc olvaso=true %}
     <link rel="stylesheet" href="{{ '/assets/css/reader-style.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   </head>
