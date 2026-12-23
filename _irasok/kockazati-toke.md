@@ -12,3 +12,4 @@ borito: /irasok/kockazati-toke/cover.jpg
 olvasasi_ido: 10
 redirect_from: /tanulmanyok/kockazati-toke/
 ---
+Az írás Jób és a megváltás történetét szokatlan megvilágításban mutatja be: a kockázati tőke világának eseményeivel és szakkifejezéseivel. A befektetés, a próba és a megtérülés képei felerősítik a jól ismert történet egyes mozzanatait.

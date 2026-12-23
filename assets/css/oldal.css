@@ -121,6 +121,8 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
 }
 .gomb.fo { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .gomb.fo:hover { color: var(--on-accent); filter: brightness(1.08); }
+.eszrevetel-sor { margin: 12px 0 0; font-family: var(--sans); font-size: .9375rem; color: var(--muted); }
+.eszrevetel-sor a { color: var(--accent); }
 .megjegyzes { margin: 4px 0 0; font-family: var(--sans); font-size: .875rem; color: var(--muted); }
 .morzsa { padding-top: 28px; font-family: var(--sans); font-size: .875rem; color: var(--muted); }
 .morzsa a { display: inline-block; padding: 12px 0; margin: -12px 0; text-decoration: none; }
@@ -128,9 +130,6 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
 .vissza { margin: 72px 0 0; padding-top: 28px; border-top: 1px solid var(--line); font-family: var(--sans); font-size: .9375rem; font-weight: 500; }
 .vissza a { color: var(--accent); text-decoration: none; }
 .vissza.keskeny { margin-left: auto; margin-right: auto; }
-.vissza { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
-.vissza .eszrevetel { color: var(--muted); font-weight: 400; }
-.vissza .eszrevetel:hover { color: var(--accent); text-decoration: underline; }
 
 /* ===================== Visszajelzés ===================== */
 .visszajelzes { max-width: 640px; margin: 0 auto; padding-top: 56px; }
@@ -231,8 +230,7 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
   padding: 28px 0 48px; border-bottom: 1px solid var(--line);
 }
 .nyito-szoveg { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.iras .fejezet { line-height: 1.05; letter-spacing: -0.02em; }
-.nyito h1, .iras > h1 { margin: 0; font-size: clamp(2.25rem, 5.5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.02em; }
+.nyito h1 { margin: 0; font-size: clamp(2.25rem, 5.5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.02em; }
 .nyito-alcim { margin: 0; font-size: 1.5rem; font-style: italic; line-height: 1.35; color: var(--muted); }
 .nyito-kep { flex: 0 1 300px; min-width: 0; max-height: 480px; width: auto; border-radius: 12px; border: 1px solid var(--line); }
 .nyito-kep.fekvo { flex: 1 1 420px; max-width: 520px; max-height: none; }
@@ -248,6 +246,7 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
 
 /* A teljes szöveg csukott blokkban; az olvasásra az online olvasót ajánljuk. */
 .teljes-szoveg { margin-top: 40px; border-top: 1px solid var(--line); }
+.nyito + .teljes-szoveg { margin-top: 0; border-top: 0; } /* összefoglaló nélkül ne legyen két vonal */
 .teljes-szoveg > summary {
   position: relative; display: block; min-height: 44px; padding: 18px 0 6px 1.25em;
   list-style: none; cursor: pointer; font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; color: var(--accent);
@@ -295,15 +294,6 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
 .szoveg .footnotes li { scroll-margin-top: 24px; }
 .szoveg .reversefootnote { display: inline-block; padding: 8px 10px; margin: -8px -6px; text-decoration: none; color: var(--accent); }
 .szoveg [id^="fnref"] { scroll-margin-top: 24px; }
-
-/* ===================== Írás oldala ===================== */
-.iras { max-width: 720px; margin: 0 auto; padding-top: 64px; display: flex; flex-direction: column; gap: 18px; }
-.iras .szoveg { max-width: none; }
-.iras-adatok { display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: flex-start; padding: 8px 0 16px; border-bottom: 1px solid var(--line); }
-.iras-adatok > div { flex: 1 1 320px; min-width: 0; }
-.iras-kep { flex: 0 0 160px; width: 160px; border-radius: 8px; border: 1px solid var(--line); }
-.bevezeto { font-size: 1.1875rem; line-height: 1.6; color: var(--muted); font-style: italic; }
-.bevezeto p { margin: 0 0 .8em; }
 
 /* ===================== Kezdőlap ===================== */
 @media (min-width: 721px) {
@@ -434,8 +424,7 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
   .szoveg .alcim-regi { font-size: 1.3125rem; }
   .szoveg h3:not(.alcim-regi) { font-size: 1.1875rem; font-weight: 600; }
   .szoveg h4, .szoveg .szerzoi-megjegyzes { font-size: 1.0625rem; font-weight: 600; }
-  .iras .fejezet { font-size: 1.875rem; }
-  .nyito h1, .iras > h1, .oldalfej h1, .rolam-fej h1 { overflow-wrap: anywhere; font-size: 1.875rem; }
+  .nyito h1, .oldalfej h1, .rolam-fej h1 { overflow-wrap: anywhere; font-size: 1.875rem; }
   .nyito-alcim { font-size: 1.25rem; }
   .szakasz > h2, .szakasz-fej h2 { font-size: 1.5rem; }
   .osszefoglalo h2 { font-size: 1.375rem; }
@@ -447,7 +436,6 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
   .racs.lista .kartya-kep { width: 84px; }
   .kartya h2 { font-size: 1.1875rem; }
   .nyito-kep { flex-basis: 220px; max-height: 360px; }
-  .iras-kep { flex-basis: 120px; width: 120px; }
   .kereso { padding: 14px; overflow-wrap: anywhere; }
   .kereso-fej .ikongomb { flex-shrink: 0; }
 

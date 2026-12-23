@@ -29,14 +29,14 @@ defaults:
       path: ""
       type: tanulmanyok
     values:
-      layout: tanulmany
+      layout: mu
       mufaj: Tanulmány
       elerheto: false   # a teljes szöveg és az olvasó csak „elerheto: true” esetén látszik
   - scope:
       path: ""
       type: irasok
     values:
-      layout: iras
+      layout: mu
       mufaj: Írás
       elerheto: false
   - scope:

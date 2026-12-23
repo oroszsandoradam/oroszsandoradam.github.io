@@ -55,6 +55,9 @@
       {% capture tartalom %}{% include {{ doc.szoveg }} %}{% endcapture %}
       {%- assign szoveg_html = tartalom | markdownify -%}
       {% include cimsorok.html html=szoveg_html %}
+      {%- if site.visszajelzes %}
+      <p class="reader-feedback">Észrevételed van ehhez a műhöz? <a href="{{ '/visszajelzes/' | relative_url }}?mu={{ doc.title | url_encode }}">Írj nekem →</a></p>
+      {%- endif %}
     </main>
     <dialog id="note" aria-labelledby="note-title">
       <div class="note-header">

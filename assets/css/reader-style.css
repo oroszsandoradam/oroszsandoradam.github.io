@@ -574,6 +574,13 @@ a:focus {
 #note::backdrop { background: rgb(20 18 15 / 55%); }
 html:has(#note[open]) { overflow: hidden; }
 
+/* Visszajelzési sor a szöveg végén */
+.reader-feedback {
+  margin: 3em 0 0; padding: 1.25em 0 7rem; border-top: 1px solid var(--szin-panel-keret); /* alul hely az úszó gombsornak */
+  font-family: "Inter", system-ui, sans-serif; font-size: .9rem; text-align: center; opacity: .85;
+}
+.reader-feedback a { color: var(--szin-link); }
+
 /* Súgóablak az első megnyitáskor */
 #help {
   width: min(26rem, 90vw);

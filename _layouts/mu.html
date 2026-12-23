@@ -1,15 +1,22 @@
 ---
 layout: alap
 ---
+{%- comment -%}
+  Közös sablon a tanulmányoknak és az írásoknak: nyitóblokk (adatok, gombok, borító),
+  összefoglaló, csukható teljes szöveg tartalomjegyzékkel. Korlátozott műnél (elerheto: false)
+  a teljes szöveg nem kerül be.
+{%- endcomment -%}
 {%- assign osszefoglalo = content | strip -%}
+{%- if page.collection == "irasok" %}{% assign lista_url = '/irasok/' %}{% assign lista_nev = 'Írások' %}{% assign vissza_szoveg = '← Vissza az írásokhoz' %}
+{%- else %}{% assign lista_url = '/tanulmanyok/' %}{% assign lista_nev = 'Tanulmányok' %}{% assign vissza_szoveg = '← Vissza a tanulmányokhoz' %}{% endif -%}
 <nav class="morzsa" aria-label="Morzsamenü">
-  <a href="{{ '/tanulmanyok/' | relative_url }}">Tanulmányok</a>
+  <a href="{{ lista_url | relative_url }}">{{ lista_nev }}</a>
   {%- if page.kategoriak %}{% assign elso_kat = page.kategoriak | first %} <span aria-hidden="true">/</span> {% include kategoria-link.html k=elso_kat %}{% endif %}
 </nav>
 
 <section class="nyito">
   <div class="nyito-szoveg">
-    <p class="felirat">{{ page.mufaj }}{% if page.kategoriak %} · {% for k in page.kategoriak %}{% include kategoria-link.html k=k %}{% unless forloop.last %} · {% endunless %}{% endfor %}{% endif %}</p>
+    <p class="felirat">{{ page.mufaj }}{% if page.kategoriak %} · {% for k in page.kategoriak %}{% include kategoria-link.html k=k %}{% unless forloop.last %} · {% endunless %}{% endfor %}{% endif %}{% if page.olvasasi_ido %} · {{ page.olvasasi_ido }} perc{% endif %}</p>
     <h1>{{ page.title }}</h1>
     {%- if page.alcim %}
     <p class="nyito-alcim">{{ page.alcim }}</p>
@@ -36,7 +43,8 @@ layout: alap
   A teljes szöveg az oldalon csukott blokkban van (a keresők így is látják);
   az olvasásra az online olvasót ajánljuk. Fejezetre mutató link érkezésekor a site.js lenyitja.
 {%- endcomment -%}
-{%- assign perc = nyers | number_of_words | divided_by: 200 -%}
+{%- assign perc = page.olvasasi_ido | default: 0 -%}
+{%- if perc == 0 %}{% assign perc = nyers | number_of_words | divided_by: 200 %}{% endif -%}
 {%- if perc < 1 %}{% assign perc = 1 %}{% endif %}
 <details class="teljes-szoveg" id="teljes-szoveg">
   <summary>Teljes szöveg ezen az oldalon <span class="ts-ido">kb. {{ perc }} perc</span></summary>
@@ -67,4 +75,4 @@ layout: alap
 {%- endif %}
 {%- endif %}
 
-<p class="vissza"><a href="{{ '/tanulmanyok/' | relative_url }}">← Vissza a tanulmányokhoz</a>{% if site.visszajelzes %}<a class="eszrevetel" href="{{ '/visszajelzes/' | relative_url }}?mu={{ page.title | url_encode }}">Észrevétel ehhez a műhöz →</a>{% endif %}</p>
+<p class="vissza"><a href="{{ lista_url | relative_url }}">{{ vissza_szoveg }}</a></p>
