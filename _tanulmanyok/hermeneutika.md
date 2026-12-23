@@ -4,6 +4,7 @@ alcim: "A felelősségteljes bibliatanulmányozás rendszerezett módszertana"
 description: "A felelősségteljes bibliatanulmányozás rendszerezett módszertana"
 date: 2025-07-06
 kategoriak: [Módszertan]
+kiadas: "Második, átdolgozott"
 licenc: "Minden jog fenntartva"
 doi: 10.5281/zenodo.15818855
 szoveg: hermeneutika.md

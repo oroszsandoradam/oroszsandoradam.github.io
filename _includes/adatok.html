@@ -2,6 +2,9 @@
 <dl class="adatok">
   <div><dt>Szerző</dt><dd>{{ site.author }}</dd></div>
   <div><dt>Megjelenés</dt><dd>{% include datum.html d=page.date %}</dd></div>
+  {%- if page.kiadas %}
+  <div><dt>Kiadás</dt><dd>{{ page.kiadas }}</dd></div>
+  {%- endif %}
   <div><dt>Licenc</dt><dd>{{ page.licenc }}</dd></div>
   <div><dt>DOI</dt><dd><a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a></dd></div>
 </dl>
