@@ -4,7 +4,7 @@ description: "Észrevétel vagy kérdés Orosz Sándor Ádám tanulmányaihoz é
 ---
 {%- comment -%}
   Privát visszajelzés: az üzenetet a Formspree továbbítja e-mailben (cím: _config.yml, visszajelzes).
-  A mű oldaláról érkezve a „Mű” mező ki van töltve (?mu=…). Az üzenetek nyilvánosan nem jelennek meg.
+  A mű oldaláról érkezve a mű címe rejtve bekerül a levélbe (?mu=…). Az üzenetek nyilvánosan nem jelennek meg.
 {%- endcomment -%}
 <article class="visszajelzes">
   <h1>Visszajelzés</h1>
@@ -15,12 +15,9 @@ description: "Észrevétel vagy kérdés Orosz Sándor Ádám tanulmányaihoz é
     <input type="hidden" name="_subject" value="Visszajelzés – {{ site.title }}">
     <label class="csapda" aria-hidden="true">Ezt a mezőt hagyd üresen <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
 
-    <label for="v-mu">Mű <span>(nem kötelező)</span></label>
-    <input id="v-mu" name="Mű" type="text" list="v-muvek" autocomplete="off">
-    <datalist id="v-muvek">
-      {%- assign mind = site.tanulmanyok | concat: site.irasok | sort: "title" %}
-      {%- for d in mind %}<option value="{{ d.title | escape }}">{% endfor %}
-    </datalist>
+    {%- comment -%} A mű címe nem mező: a mű oldaláról érkezve (?mu=…) rejtve kerül a levélbe. {%- endcomment %}
+    <input type="hidden" id="v-mu" name="Mű" disabled>
+    <p class="urlap-mu" hidden>Mű: <strong></strong></p>
 
     <label for="v-uzenet">Üzenet</label>
     <textarea id="v-uzenet" name="Üzenet" rows="8" required></textarea>

@@ -82,7 +82,15 @@
     var muMezo = urlap.querySelector("#v-mu");
     try {
       var mu = new URLSearchParams(location.search).get("mu");
-      if (mu && muMezo) muMezo.value = mu;
+      if (mu && muMezo) {
+        muMezo.value = mu;
+        muMezo.disabled = false;
+        var muSor = urlap.querySelector(".urlap-mu");
+        if (muSor) {
+          muSor.querySelector("strong").textContent = mu;
+          muSor.hidden = false;
+        }
+      }
     } catch (e) {}
     var allapot = urlap.querySelector(".urlap-allapot");
     var gomb = urlap.querySelector("button[type=submit]");
@@ -91,7 +99,7 @@
         e.preventDefault();
         var adat = new FormData(urlap);
         var targy = urlap.querySelector("input[name=_subject]");
-        if (targy && muMezo && muMezo.value) adat.set("_subject", "Visszajelzés: " + muMezo.value);
+        if (targy && muMezo && !muMezo.disabled && muMezo.value) adat.set("_subject", "Visszajelzés: " + muMezo.value);
         gomb.disabled = true;
         allapot.className = "urlap-allapot";
         allapot.textContent = "Küldés…";
