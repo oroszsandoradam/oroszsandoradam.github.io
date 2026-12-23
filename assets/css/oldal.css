@@ -113,7 +113,7 @@ h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
 .felirat a { text-decoration: none; }
 .felirat a:hover { text-decoration: underline; }
 .datum { font-family: var(--sans); font-size: .875rem; color: var(--muted); }
-.gombok { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+.gombok { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 31px; } /* kb. fél gombnyi hely az adatok alatt */
 .gomb {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 12px 21px; border-radius: 999px; border: 1px solid var(--line);
