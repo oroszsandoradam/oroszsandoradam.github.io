@@ -4,6 +4,7 @@ date: 2025-08-10
 licenc: "Minden jog fenntartva"
 doi: 10.5281/zenodo.16788070
 szoveg: a_terkep.md
+elerheto: true
 olvaso: /olvaso/a_terkep_olvaso.html
 borito: /irasok/a-terkep/cover.jpg
 olvasasi_ido: 26
